@@ -101,6 +101,30 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 .date b{display:block;font-size:26px;line-height:1}.date span{font-size:11px;color:var(--teal);font-weight:700}
 .stars{color:var(--saffron);letter-spacing:1px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.voz{position:absolute;inset:0;z-index:40;background:radial-gradient(120% 80% at 50% 30%,#1d6b5e 0,#0c3d34 55%,#072820 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));animation:fade .3s}
+.voz .vtop{width:100%;display:flex;align-items:center;justify-content:space-between}
+.voz .vx{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:20px}
+.voz .vorbwrap{position:relative;margin:42px 0 26px;width:210px;height:210px;display:grid;place-items:center}
+.voz .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #9fdcc955;animation:ring 2.4s ease-out infinite}
+.voz .ring:nth-child(2){animation-delay:.8s}.voz .ring:nth-child(3){animation-delay:1.6s}
+@keyframes ring{from{transform:scale(.75);opacity:1}to{transform:scale(1.35);opacity:0}}
+.voz.off .ring{animation:none;opacity:0}
+.voz .vorb{width:170px;height:170px;transition:transform .12s}
+.voz .vst{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fdcc9;display:flex;gap:8px;align-items:center}
+.voz .vst i{width:8px;height:8px;border-radius:50%;background:#ff7a5c;animation:blink 1s infinite}
+.voz.off .vst i{animation:none;background:#9fdcc9}
+@keyframes blink{50%{opacity:.25}}
+.voz .vtxt{font-family:var(--serif);font-size:27px;line-height:1.2;text-align:center;margin:16px 0 0;min-height:100px;max-width:330px}
+.voz .vtxt em{color:#9fdcc9;font-style:italic}
+.voz .bars{display:flex;gap:4px;align-items:center;height:44px;margin:14px 0 auto}
+.voz .bars b{width:4px;border-radius:4px;background:#bfeadd;height:8px;transition:height .1s}
+.voz .vctl{display:flex;gap:28px;align-items:center}
+.voz .vctl button{border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff1f;width:58px;height:58px;font-size:13px}
+.voz .vctl .ok{width:78px;height:78px;background:#fff;color:var(--teal,#0d6e6b);font-size:30px;box-shadow:0 10px 30px #0006}
+.voz .vlab{display:flex;gap:28px;font-size:12px;color:#cfe9e1;margin-top:8px}
+.voz .vlab span{width:58px;text-align:center}.voz .vlab span:nth-child(2){width:78px}
+.voz .vfine{font-size:11px;color:#9fbfb6;margin-top:14px}
 </style>
 </head>
 <body>
@@ -130,7 +154,7 @@ const snap=()=>JSON.parse(JSON.stringify({stack:S.stack,tab:S.tab}));
 const go=v=>{S.stack.push(v);try{history.pushState(snap(),'')}catch(_){}render();window.scrollTo(0,0)};
 const back=()=>{if(S.stack.length>1){try{history.back();return}catch(_){S.stack.pop();render()}}};
 const tab=t=>{S.tab=t;S.stack=[t];try{history.pushState(snap(),'')}catch(_){}render()};
-window.addEventListener('popstate',e=>{document.querySelectorAll('.sheet-bg,.sheet,.toast').forEach(n=>n.remove());const st=e.state;if(st&&st.stack){S.stack=st.stack;S.tab=st.tab}else{S.stack=[S.stack[0]||'bienvenida']}render()});
+window.addEventListener('popstate',e=>{if(typeof closeVoz==='function')closeVoz();document.querySelectorAll('.sheet-bg,.sheet,.toast').forEach(n=>n.remove());const st=e.state;if(st&&st.stack){S.stack=st.stack;S.tab=st.tab}else{S.stack=[S.stack[0]||'bienvenida']}render()});
 const toast=(m,undo)=>{document.querySelectorAll('.toast').forEach(n=>n.remove());const t=document.createElement('div');t.className='toast';t.innerHTML='<span style="flex:1"></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Deshacer';b.className='undo';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}$('#app').appendChild(t);setTimeout(()=>t.remove(),undo?5000:2600)};
 const ic={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>',
  mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>',
@@ -168,7 +192,7 @@ inicio:()=>{const now=['paz','aguirre','alberdi','mendez'].map(i=>D.find(d=>d.id
  <div class="top"><span class="pill" style="background:#ffffffc4">${ic.pin} Nueva Córdoba</span><div class="row" style="gap:8px"><span class="pill" style="background:var(--coralSoft);color:var(--coral);border:0">${ic.phone} 107</span><div class="av" style="width:40px;height:40px">T</div></div></div>
  <h2 style="font-size:34px">Buenas noches, <em>Tomás.</em></h2>
  <button class="banner" style="margin:12px 0 16px" data-go="hoy"><span class="dot"></span><span style="flex:1">¿No es urgente? Hay teleconsultas ahora desde $18.000 y 18 turnos libres mañana.</span><b style="color:var(--teal)">›</b></button>
- <div class="search"><button class="row" style="flex:1;text-align:left;gap:12px" data-go="buscar"><div class="orb" style="width:40px;height:40px"></div><div><b>Contame qué te pasa</b><div class="sub" style="font-size:12px">o buscá un médico, especialidad o estudio</div></div></button><button class="mic" data-go="asistente" aria-label="Hablar con el asistente">${ic.mic}</button></div>
+ <div class="search"><button class="row" style="flex:1;text-align:left;gap:12px" data-go="buscar"><div class="orb" style="width:40px;height:40px"></div><div><b>Contame qué te pasa</b><div class="sub" style="font-size:12px">o buscá un médico, especialidad o estudio</div></div></button><button class="mic" data-a="voz" aria-label="Hablar con el asistente">${ic.mic}</button></div>
  <div class="chips" style="margin-top:12px">${['Me duele la rodilla','Renovar una receta','Turno para mamá','Control anual'].map(c=>`<button class="pill" data-chip="${c}">${c}</button>`).join('')}</div>
  ${S.renewed?'':`<div class="alert" style="margin-top:14px"><div class="av" style="background:#fff;color:var(--coral)">Rx</div><div style="flex:1"><b>La receta de mamá vence en 3 días</b><div class="sub" style="font-size:12px">Enalapril 10 mg · renovala por teleconsulta</div></div><button class="pill" style="background:var(--coral);color:#fff;border:0" data-go="recetas">Renovar</button></div>`}
  <div class="sec"><h3>Próximos turnos</h3><a data-tab="turnos">Ver todos</a></div>
@@ -180,7 +204,7 @@ inicio:()=>{const now=['paz','aguirre','alberdi','mendez'].map(i=>D.find(d=>d.id
  <p class="fine">Prototipo educativo · datos de ejemplo</p>`},
 buscar:()=>{const q=S.query.trim().toLowerCase();const map={rodilla:'Traumatología',tobillo:'Traumatología',espalda:'Traumatología',garganta:'Clínica médica',fiebre:'Clínica médica',piel:'Dermatología',granos:'Dermatología',oido:'Otorrinolaringología','oído':'Otorrinolaringología',nene:'Pediatría',hijo:'Pediatría'};
  const hint=Object.keys(map).find(k=>q.includes(k));const res=q?D.filter(d=>(d.n+' '+d.s+' '+d.sub).toLowerCase().includes(q)||(hint&&d.s===map[hint])):[];
- return `${backBtn('Buscar')}<div class="inputbar">${ic.search}<input id="q" type="text" placeholder="Médico, especialidad o qué te pasa" value="${S.query.replace(/"/g,'&quot;')}" autocomplete="off"><button class="mic" data-go="asistente" aria-label="Dictar">${ic.mic}</button></div>
+ return `${backBtn('Buscar')}<div class="inputbar">${ic.search}<input id="q" type="text" placeholder="Médico, especialidad o qué te pasa" value="${S.query.replace(/"/g,'&quot;')}" autocomplete="off"><button class="mic" data-a="voz" aria-label="Dictar">${ic.mic}</button></div>
  ${hint?`<button class="banner" style="margin-top:12px" data-ask="${S.query.replace(/"/g,'&quot;')}"><div class="orb" style="width:28px;height:28px"></div><span style="flex:1">¿Te ayudo a elegir? Te hago 3 preguntas y te sugiero ${map[hint].toLowerCase()}.</span><b style="color:var(--teal)">›</b></button>`:''}
  ${q?`<div class="sec"><h3>${res.length} resultados</h3></div><div class="col">${res.map(d=>docCard(d)).join('')||'<p class="sub">No encontramos nada. Probá con una especialidad o contale al asistente qué te pasa.</p>'}</div>`
  :`<div class="sec"><h3>Especialidades</h3></div><div class="grid2">${SPECS.map(([s,p])=>`<button class="spec" data-spec="${s}"><i>${s[0]}</i><div><b style="font-size:14px">${s}</b><div class="sub" style="font-size:12px">desde ${money(p)}</div></div></button>`).join('')}</div>`}`},
@@ -194,7 +218,7 @@ asistente:()=>{const Q=[['¿Desde cuándo te pasa?',['Hoy','Hace unos días','Ha
  if(step===3){h+=urgent?`<div class="alert" style="background:var(--coralSoft)"><div style="flex:1"><b>Te recomiendo ir a una guardia ahora.</b><div class="sub" style="font-size:13px">Por lo que contás, conviene que te vean hoy en persona. Si es grave, llamá al 107.</div></div></div><button class="btn coral" data-a="restart">Volver a empezar</button>`
   :`<div class="banner"><span style="color:var(--teal)">${ic.check}</span><b>Listo, ya tengo especialistas para vos.</b></div><div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Por lo que contás, te conviene ver a un <b>${S.spec.toLowerCase()}</b>. No es un diagnóstico.</div></div><button class="btn" data-go="opciones">Ver especialistas</button>`;}
  h+=`</div>`;
- if(!S.complaint)h+=`<div style="position:sticky;bottom:0;padding-top:16px"><form class="inputbar" id="say"><input id="cq" type="text" placeholder="Ej.: me duele la rodilla" autocomplete="off"><button class="mic" type="submit" aria-label="Enviar">${ic.send}</button></form><div class="chips" style="margin-top:10px">${['Me duele la rodilla','Tengo fiebre y dolor de garganta','Me salió algo en la piel'].map(c=>`<button class="pill" data-ask="${c}">${c}</button>`).join('')}</div></div>`;
+ if(!S.complaint)h+=`<div style="position:sticky;bottom:0;padding-top:16px"><form class="inputbar" id="say"><button type="button" class="mic" data-a="voz" aria-label="Hablar" style="background:var(--tealSoft,#e3f3ef);color:var(--teal)">${ic.mic}</button><input id="cq" type="text" placeholder="Ej.: me duele la rodilla" autocomplete="off"><button class="mic" type="submit" aria-label="Enviar">${ic.send}</button></form><div class="chips" style="margin-top:10px">${['Me duele la rodilla','Tengo fiebre y dolor de garganta','Me salió algo en la piel'].map(c=>`<button class="pill" data-ask="${c}">${c}</button>`).join('')}</div></div>`;
  return h},
 opciones:()=>{let L=D.filter(d=>d.s===S.spec);L.sort((a,b)=>S.sort==='precio'?a.p-b.p:S.sort==='cerca'?a.km-b.km:a.soon-b.soon);const min=Math.min(...L.map(d=>d.p));
  return `<div class="aura" style="height:240px"></div>${backBtn('Opciones')}<div class="row" style="align-items:flex-start"><div class="orb" style="width:40px;height:40px"></div><div><h2 style="font-size:28px">Te sugiero ${S.spec==='Traumatología'?'un traumatólogo':S.spec.toLowerCase()}</h2><p class="sub" style="margin:6px 0 0">Ordenados ${S.sort==='precio'?'por precio':S.sort==='cerca'?'por distancia':'por el turno más próximo'}.</p></div></div>
@@ -254,14 +278,49 @@ function sheet(){const d=D.find(x=>x.id===S.doc);const s=document.createElement(
   if(t.dataset.x==='close')s.remove();
   if(t.dataset.x==='confirm'){const isTom=d.when==='Mañana';S.appts.push({doc:d.id,who:S.forWho,day:isTom?'MAÑ':d.when.split(' ')[0].toUpperCase(),num:isTom?'11':d.when.split(' ')[1]||'',mon:'DIC',time:S.slot,pay:S.pay});s.remove();S.slot=null;go('confirmado');const n=S.appts.length-1;setTimeout(()=>toast('Turno reservado.',()=>{S.appts.splice(n,1);S.stack=['inicio'];S.tab='inicio';render();toast('Reserva deshecha.')}),400)}});
  $('#app').appendChild(s)}
+
+let VZ=null;
+function voz(){if(VZ)return;const ov=document.createElement('div');ov.className='voz';
+ ov.innerHTML=`<div class="vtop"><button class="vx" data-v="x" aria-label="Cerrar">✕</button><div style="text-align:center"><b>Modo voz</b><div style="font-size:12px;color:#cfe9e1">Hablá como en una llamada</div></div><span style="width:44px"></span></div>
+ <div class="vorbwrap"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="orb vorb"></div></div>
+ <div class="vst"><i></i><span id="vs">Te escucho</span></div>
+ <div class="vtxt" id="vt"><em>Contame qué te pasa…</em></div>
+ <div class="bars">${'<b></b>'.repeat(26)}</div>
+ <div class="vctl"><button data-v="p" aria-label="Pausar">❚❚</button><button class="ok" data-v="ok" aria-label="Listo">✓</button><button data-v="kb" aria-label="Escribir">⌨</button></div>
+ <div class="vlab"><span>Pausar</span><span>Listo</span><span>Escribir</span></div>
+ <div class="vfine">🔒 No guardamos el audio, solo el texto.</div>`;
+ $('#app').appendChild(ov);
+ VZ={ov,text:'',on:true,rec:null,sim:null,raf:null,an:null,stream:null};
+ const bars=[...ov.querySelectorAll('.bars b')],orb=ov.querySelector('.vorb');
+ const setTxt=(fin,interim)=>{VZ.text=fin;const t=(fin+' '+(interim||'')).trim();$('#vt').innerHTML=t?t.replace(/</g,'&lt;')+(interim?' <em>…</em>':''):'<em>Contame qué te pasa…</em>'};
+ // animación de barras: micrófono real si hay permiso, si no, simulada
+ let level=()=>VZ.on?(.35+Math.random()*.65):0;
+ try{navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{if(!VZ){st.getTracks().forEach(t=>t.stop());return}VZ.stream=st;const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.frequencyBinCount);VZ.an=ac;level=i=>{if(!VZ.on)return 0;an.getByteFrequencyData(d);return Math.min(1,d[(i%d.length)]/170)}}).catch(()=>{})}catch(_){}
+ const tick=()=>{if(!VZ)return;let sum=0;bars.forEach((b,i)=>{const v=level(i);sum+=v;b.style.height=(6+v*36)+'px'});orb.style.transform=`scale(${1+sum/bars.length*.12})`;VZ.raf=requestAnimationFrame(tick)};tick();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const simulate=()=>{const phrase='Me lesioné la rodilla entrenando, desde el sábado me duele al bajar escaleras';const w=phrase.split(' ');let i=0;VZ.sim=setInterval(()=>{if(!VZ||!VZ.on)return;i++;setTxt(w.slice(0,i).join(' '),'');if(i>=w.length){clearInterval(VZ.sim);$('#vs').textContent='Listo para enviar'}},260)};
+ if(SR){try{const r=new SR();r.lang='es-AR';r.interimResults=true;r.continuous=true;let fin='';
+   r.onresult=e=>{VZ.heard=true;let it='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t}setTxt(fin,it)};
+   r.onerror=e=>{if(!VZ)return;if(!VZ.text){$('#vs').textContent='Modo demo';simulate()}};
+   r.onend=()=>{if(VZ&&VZ.on&&!VZ.sim&&VZ.heard){try{r.start()}catch(_){}}};
+   r.start();VZ.rec=r;setTimeout(()=>{if(VZ&&VZ.on&&!VZ.text&&!VZ.sim&&!$('#vt em')?.textContent.includes('…')===false){}if(VZ&&VZ.on&&!VZ.text&&!VZ.sim&&!VZ.heard){try{r.abort()}catch(_){}$('#vs').textContent='Modo demo';simulate()}},5500)}catch(_){simulate()}}
+ else{ $('#vs').textContent='Te escucho (demo)';simulate()}
+ ov.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
+  if(v==='p'){VZ.on=!VZ.on;ov.classList.toggle('off',!VZ.on);$('#vs').textContent=VZ.on?'Te escucho':'En pausa';b.textContent=VZ.on?'❚❚':'▶';try{VZ.on?VZ.rec&&VZ.rec.start():VZ.rec&&VZ.rec.stop()}catch(_){}}
+  if(v==='x'){closeVoz()}
+  if(v==='kb'){closeVoz();if(S.stack[S.stack.length-1]!=='asistente'){S.complaint='';S.answers=[];go('asistente')}setTimeout(()=>{const c=$('#cq');if(c)c.focus()},100)}
+  if(v==='ok'){const t=(VZ.text||'').trim()||'Me lesioné la rodilla entrenando, desde el sábado';closeVoz();S.voice=true;ask(t)}})}
+function closeVoz(){if(!VZ)return;try{VZ.on=false;VZ.rec&&VZ.rec.abort()}catch(_){}clearInterval(VZ.sim);cancelAnimationFrame(VZ.raf);try{VZ.stream&&VZ.stream.getTracks().forEach(t=>t.stop());VZ.an&&VZ.an.close()}catch(_){}VZ.ov.remove();VZ=null}
+function say(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.rate=1.02;const v=speechSynthesis.getVoices().find(x=>/es[-_](AR|419|MX|US)/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
 function render(){const v=S.stack[S.stack.length-1];const app=$('#app');const main=['inicio','turnos','recetas','familia'].includes(v);
  app.innerHTML=`<div class="screen" id="scr">${V[v]()}</div>${main||v==='confirmado'?tabs():''}`;
  const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);q.addEventListener('input',e=>{S.query=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.setSelectionRange(p,p)})}
+ if(v==='asistente'&&S.voice&&S.complaint){const bs=[...document.querySelectorAll('#scr .bubble:not(.me)')];const last=bs[bs.length-1];const key=S.answers.length+'|'+S.complaint;if(last&&S.spoke!==key){S.spoke=key;say(last.innerText.replace(/Pregunta \d de 3/,''))}}
  const f=$('#say');if(f)f.addEventListener('submit',e=>{e.preventDefault();const t=$('#cq').value.trim();if(t)ask(t)})}
 function ask(t){S.complaint=t;S.answers=[];const l=t.toLowerCase();S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|bebé/.test(l)?'Pediatría':'Clínica médica';
  if(S.stack[S.stack.length-1]!=='asistente')go('asistente');else render()}
 $('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-a],[data-doc],[data-spec],[data-chip],[data-ask],[data-ans],[data-sort],[data-slot],[data-cancel]');if(!t)return;const d=t.dataset;
- if(d.go){if(d.go==='asistente'){S.complaint='';S.answers=[]}go(d.go)}
+ if(d.go){if(d.go==='asistente'){S.complaint='';S.answers=[];S.voice=false}go(d.go)}
  else if(d.tab)tab(d.tab);
  else if(d.doc){S.doc=d.doc;S.slot=null;go('perfil')}
  else if(d.spec){S.spec=d.spec;S.sort='pronto';go('opciones')}
@@ -271,6 +330,7 @@ $('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data
  else if(d.sort){S.sort=d.sort;render()}
  else if(d.slot){S.slot=d.slot;render()}
  else if(d.cancel!==undefined){const i=+d.cancel;const a=S.appts.splice(i,1)[0];render();toast('Turno cancelado.',()=>{S.appts.splice(i,0,a);render()})}
+ else if(d.a==='voz')voz();
  else if(d.a==='back')back();
  else if(d.a==='reserve'){if(S.slot)sheet();else toast('Elegí un horario primero.')}
  else if(d.a==='checkin'){S.checkin=!S.checkin;render();toast(S.checkin?'Check-in automático activado.':'Check-in automático desactivado.',()=>{S.checkin=!S.checkin;render()})}
@@ -279,7 +339,7 @@ $('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data
  else if(d.a==='renew'){S.renewed=true;render();toast('Receta renovada hasta el 10 de marzo.',()=>{S.renewed=false;render()})}
  else if(d.a==='copy'){try{navigator.clipboard.writeText('4821 7730 0192').then(()=>toast('Código copiado.'),()=>toast('Código: 4821 7730 0192'))}catch(_){toast('Código: 4821 7730 0192')}}
  else if(d.a==='forMom'){S.forWho='Graciela (mamá)';go('buscar')}
- else if(d.a==='restart'){S.complaint='';S.answers=[];render()}});
+ else if(d.a==='restart'){S.complaint='';S.answers=[];S.voice=false;render()}});
 try{history.replaceState(snap(),'')}catch(_){}
 render();
 }
