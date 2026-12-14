@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f4a3c">
+<meta name="theme-color" content="#f4f3ee">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turnia">
 <title>Turnia — app web</title>
@@ -14,12 +15,18 @@
 :root{color-scheme:light;--bg:#f4f3ee;--panel:#fff;--ink:#18211f;--mute:#5f6b68;--line:#e4e2da;--teal:#0d6e6b;--deep:#0a4f4c;--soft:#dcefe9;--coral:#d9573f;--coralSoft:#fbe5df;--saffron:#e7a73b;--serif:'Instrument Serif',Georgia,serif}
 :root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#dfe7e3;color:var(--ink);font:15px/1.45 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+html,body{height:100%}
+body{margin:0;background:#dfe7e3;color:var(--ink);font:15px/1.45 'Schibsted Grotesk',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-decoration:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 60px #0002}
-@media(min-width:600px){body{padding:24px 0}.phone{min-height:860px;height:860px;border-radius:44px;overflow:hidden}}
-.screen{position:absolute;inset:0;overflow-y:auto;padding:18px 20px 110px;animation:in .35s ease-out}
+.phone{max-width:430px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 60px #0002;isolation:isolate}
+@media(min-width:600px){body{padding:24px 0;overflow:auto}.phone{height:860px;border-radius:44px}}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:6px 20px calc(120px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.fwd{animation:fwd .38s cubic-bezier(.2,.8,.2,1)}.screen.bwd{animation:bwd .38s cubic-bezier(.2,.8,.2,1)}.screen.fade{animation:fadeup .3s ease-out}
+@keyframes fwd{from{opacity:0;transform:translateX(34px)}}@keyframes bwd{from{opacity:0;transform:translateX(-34px)}}@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .aura{position:absolute;inset:0 0 auto;height:360px;background:radial-gradient(120% 80% at 10% 0%,#bfe3d8 0,transparent 60%),radial-gradient(90% 70% at 100% 10%,#f6dcb7 0,transparent 55%);pointer-events:none;z-index:0}
 .screen>*{position:relative;z-index:1}
@@ -30,7 +37,7 @@ h3{font-size:17px;margin:0;font-weight:600}
 .sub{color:var(--mute);font-size:14px}
 .row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
 .col{display:flex;flex-direction:column;gap:12px}
-.card{background:var(--panel);border-radius:20px;padding:14px;box-shadow:0 6px 20px #0d3b3512}
+.card{background:#ffffffcc;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid #ffffffe6;border-radius:20px;padding:14px;box-shadow:0 6px 20px #0d3b3512,inset 0 1px 0 #fff}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;min-height:40px}
 .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
@@ -38,7 +45,7 @@ h3{font-size:17px;margin:0;font-weight:600}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;background:var(--teal);color:#fff;font-weight:600;font-size:16px}
 .btn.ghost{background:transparent;color:var(--teal)}
 .btn.coral{background:var(--coral)}
-.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffffc4;border:1px solid #fff;box-shadow:0 4px 14px #0d3b3518;flex:none}
+.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffffa8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border:1px solid #fff;box-shadow:0 4px 14px #0d3b3518,inset 0 1px 0 #fff;flex:none}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--deep);background:var(--soft);flex:none}
 .tag{font-size:12px;color:var(--teal);font-weight:600;display:inline-flex;gap:4px;align-items:center}
 .price{font-weight:700}
@@ -58,12 +65,17 @@ h3{font-size:17px;margin:0;font-weight:600}
 .slot .bd{position:absolute;left:10px;top:10px;background:#ffffffd9;backdrop-filter:blur(8px);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center}
 .slot .in{padding:10px 12px 12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.spec{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:18px;padding:12px;box-shadow:0 6px 20px #0d3b3510;text-align:left}
+.spec{display:flex;gap:10px;align-items:center;background:#ffffffd6;border-radius:18px;padding:12px;box-shadow:0 6px 20px #0d3b3510;text-align:left}
 .spec i{width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-style:normal;color:var(--teal);font-weight:700;flex:none}
-.tabs{position:absolute;left:16px;right:16px;bottom:16px;height:64px;border-radius:24px;background:#ffffffcc;backdrop-filter:blur(18px) saturate(1.6);border:1px solid #fff;box-shadow:0 12px 30px #0d3b3524;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:5}
-.tabs button{border-radius:18px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tabs button.on{background:var(--soft);color:var(--deep)}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:66px;border-radius:26px;background:linear-gradient(180deg,#ffffffb8,#ffffff8c);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border:1px solid #ffffffd9;box-shadow:0 14px 34px #0d3b352e,inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff66;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:15;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.tabs.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+.tabs .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:var(--soft);box-shadow:inset 0 1px 0 #fff;transform:translateX(calc(var(--i,0)*100%));transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.tabs button{position:relative;border-radius:20px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:color .25s,transform .16s}
+.tabs button.on{color:var(--deep)}
+.top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-6px;z-index:10;margin:0 -20px 14px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;transition:background-color .25s,box-shadow .25s}
+.scrolled .top{background:#f4f3eecc;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:0 1px 0 #0d3b3514}
+.screen[data-v=perfil]{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.cta{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;margin:18px -8px 0;padding:8px;border-radius:24px;background:#ffffff9e;-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid #ffffffd9;box-shadow:0 12px 30px #0d3b3526}
 .top b{font-weight:600}
 .doc{display:flex;gap:12px}
 .best{background:var(--teal);border-radius:24px;padding:0 3px 3px}.best>p{color:#fff;margin:0;padding:8px 12px;font-size:13px;font-weight:600}
@@ -76,9 +88,9 @@ h3{font-size:17px;margin:0;font-weight:600}
 .opt.on{border-color:var(--teal);background:var(--soft)}
 input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;width:100%}
 .inputbar{display:flex;gap:8px;align-items:center;background:var(--panel);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:0 6px 20px #0d3b3518}
-.sheet{position:absolute;inset:0;background:#18211f66;z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
+.sheet{position:absolute;inset:0;background:#18211f59;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.sheet>div{background:var(--bg);border-radius:28px 28px 0 0;padding:10px 20px 24px;width:100%;max-height:92%;overflow:auto;animation:up .3s ease-out}
+.sheet>div{background:#f4f3eef2;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));width:100%;max-height:92%;overflow:auto;animation:up .3s ease-out}
 @keyframes up{from{transform:translateY(40%)}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
 .pay{flex:1;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel)}
@@ -95,7 +107,9 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 .bars{display:flex;justify-content:space-between;align-items:flex-end;height:60px;margin-top:12px}
 .bars div{width:28px;border-radius:6px;background:var(--teal)}
 .toast .undo{background:none;border:0;color:#7fe0c4;font-weight:700;font-size:15px;padding:4px 6px;cursor:pointer}
-.toast{display:flex;align-items:center;gap:10px;position:absolute;left:20px;right:20px;bottom:96px;background:var(--ink);color:#fff;border-radius:16px;padding:14px;z-index:30;animation:up .3s}
+.toast{display:flex;align-items:center;gap:10px;position:absolute;left:20px;right:20px;bottom:calc(96px + env(safe-area-inset-bottom));background:#18211fe6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:16px;padding:14px;z-index:30;animation:up .3s}
+.urg{background:var(--coralSoft);border:1.5px solid #f3b6a8;border-radius:20px;padding:14px;animation:fadeup .3s}
+.urg b{color:#a63a26}
 .fine{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
 .date{background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;flex:none}
 .date b{display:block;font-size:26px;line-height:1}.date span{font-size:11px;color:var(--teal);font-weight:700}
@@ -147,14 +161,16 @@ const D=[
  {id:'ferreyra',n:'Dr. Ferreyra',s:'Mastología',sub:'Mastología',p:50000,km:12,r:4.8,rv:77,when:'Mar 15',slots:['9:00'],soon:5,mp:'M.P. 19.554',yrs:30,wait:15,friends:3,why:'Ya atiende a Graciela.',sede:'Consultorios Nueva Córdoba'}
 ];
 D.forEach((d,i)=>d.tone=tones[i%tones.length]);
+const PRO={'Traumatología':'un <b>traumatólogo</b>','Clínica médica':'un <b>médico clínico</b>','Dermatología':'un <b>dermatólogo</b>','Otorrinolaringología':'un <b>otorrino</b>','Pediatría':'un <b>pediatra</b>','Teleconsulta':'un <b>médico por teleconsulta</b>'};
+const recs=d=>`${d.friends} ${d.friends>1?'contactos tuyos':'contacto tuyo'} ${d.friends>1?'':''}${/^Dr\. /.test(d.n)?'lo':'la'} recomienda${d.friends>1?'n':''}`;
 const SPECS=[['Clínica médica',25000],['Teleconsulta',18000],['Pediatría',28000],['Dermatología',35000],['Ginecología',35000],['Traumatología',35000]];
 const S={stack:['bienvenida'],tab:'inicio',spec:'Traumatología',sort:'pronto',doc:'mendez',slot:null,forWho:'Para mí',pay:'consultorio',query:'',answers:[],complaint:'',reminder:true,checkin:true,
  appts:[{doc:'ferreyra',who:'Graciela (mamá)',day:'MAR',num:'15',mon:'DIC',time:'9:00'}],renewed:false};
 const snap=()=>JSON.parse(JSON.stringify({stack:S.stack,tab:S.tab}));
-const go=v=>{S.stack.push(v);try{history.pushState(snap(),'')}catch(_){}render();window.scrollTo(0,0)};
+const go=v=>{S.dir='fwd';S.stack.push(v);try{history.pushState(snap(),'')}catch(_){}render()};
 const back=()=>{if(S.stack.length>1){try{history.back();return}catch(_){S.stack.pop();render()}}};
-const tab=t=>{S.tab=t;S.stack=[t];try{history.pushState(snap(),'')}catch(_){}render()};
-window.addEventListener('popstate',e=>{if(typeof closeVoz==='function')closeVoz();document.querySelectorAll('.sheet-bg,.sheet,.toast').forEach(n=>n.remove());const st=e.state;if(st&&st.stack){S.stack=st.stack;S.tab=st.tab}else{S.stack=[S.stack[0]||'bienvenida']}render()});
+const tab=t=>{if(S.stack.length===1&&S.stack[0]===t){const sc=$('#scr');sc&&sc.scrollTo({top:0,behavior:'smooth'});return}S.dir='fade';S.tab=t;S.stack=[t];try{history.pushState(snap(),'')}catch(_){}render()};
+window.addEventListener('popstate',e=>{if(typeof closeVoz==='function')closeVoz();document.querySelectorAll('.sheet-bg,.sheet,.toast').forEach(n=>n.remove());const st=e.state;S.dir=st&&st.stack&&st.stack.length<S.stack.length?'bwd':'fade';if(st&&st.stack){S.stack=st.stack;S.tab=st.tab}else{S.stack=[S.stack[0]||'bienvenida']}render()});
 const toast=(m,undo)=>{document.querySelectorAll('.toast').forEach(n=>n.remove());const t=document.createElement('div');t.className='toast';t.innerHTML='<span style="flex:1"></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Deshacer';b.className='undo';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}$('#app').appendChild(t);setTimeout(()=>t.remove(),undo?5000:2600)};
 const ic={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>',
  mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>',
@@ -169,11 +185,12 @@ const ic={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stro
  phone:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'};
 const avatar=(d,s=44)=>`<div class="av" style="width:${s}px;height:${s}px;background:${d.tone};font-size:${s/2.8}px">${ini(d.n)}</div>`;
 const backBtn=t=>`<div class="top"><button class="icon" data-a="back" aria-label="Volver">${ic.back}</button><b>${t}</b><span style="width:44px"></span></div>`;
-const tabs=()=>`<nav class="tabs">${[['inicio','Inicio',ic.home],['turnos','Turnos',ic.cal],['recetas','Recetas',ic.doc],['familia','Familia',ic.fam]].map(([k,l,i])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${i}${l}</button>`).join('')}</nav>`;
+const TABS=[['inicio','Inicio',ic.home],['turnos','Turnos',ic.cal],['recetas','Recetas',ic.doc],['familia','Familia',ic.fam]];
+const tabs=()=>`<nav class="tabs hide" aria-label="Navegación principal"><i class="ind"></i>${TABS.map(([k,l,i])=>`<button data-tab="${k}" aria-label="${l}">${i}${l}</button>`).join('')}</nav>`;
 const docCard=(d,best)=>`<div class="${best?'best':''}">${best?'<p>✦ Mejor coincidencia para vos</p>':''}<button class="card" data-doc="${d.id}" style="width:100%;text-align:left;display:block">
  <div class="doc">${avatar(d,52)}<div style="flex:1"><div class="row between"><h3>${d.n}</h3><span class="price">${money(d.p)}</span></div><div class="sub">${d.sub}</div>
  <div class="row" style="gap:8px;margin-top:4px;font-size:13px"><span class="muted">${d.km?d.km.toLocaleString('es-AR')+' km':'Online'}</span><span class="tag">${ic.check}${d.mp.startsWith('M.P')?'Matrícula verificada':d.mp}</span></div>
- ${d.friends?`<div class="tag" style="color:var(--mute);margin-top:4px">${d.friends} contactos tuyos la recomiendan</div>`:''}</div></div>
+ ${d.friends?`<div class="tag" style="color:var(--mute);margin-top:4px">${recs(d)}</div>`:''}</div></div>
  <div class="row" style="margin-top:10px;font-size:13px"><b style="width:54px">${d.when}</b><div class="slots" style="margin:0">${d.slots.slice(0,3).map(s=>`<span class="pill" style="min-height:34px;padding:6px 12px">${s}</span>`).join('')}</div></div></button></div>`;
 function qr(){let s=4821;const r=()=>(s=(s*9301+49297)%233280)/233280;let o='';const n=21;const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(f(x,y)){const a=x%14,b=y%14,ax=a>6?a-14:a,by=b>6?b-14:b,u=Math.min(Math.abs(x<7?x:x-14),6),v=Math.min(Math.abs(y<7?y:y-14),6);const lx=x<7?x:x-14,ly=y<7?y:y-14;on=lx==0||lx==6||ly==0||ly==6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=r()<.47;if(on)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
@@ -212,16 +229,17 @@ asistente:()=>{const Q=[['¿Desde cuándo te pasa?',['Hoy','Hace unos días','Ha
  const step=S.answers.length;const urgent=S.answers[2]&&S.answers[2]!=='Ninguno de estos';
  let h=`${backBtn('Asistente Turnia')}<div class="col" style="gap:10px">`;
  h+=`<div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Hola, Tomás. Contame qué te pasa y te digo a quién ver, cuándo y cuánto sale.</div></div>`;
+ if(S.complaint&&S.red){h+=`<div class="bubble me">${S.complaint.replace(/</g,'&lt;')}</div><div class="urg"><b>Esto puede ser una urgencia.</b><div style="margin-top:4px">Por lo que contás, no esperes un turno: llamá al 107 o andá a la guardia más cercana ahora.</div></div><a class="btn coral" href="tel:107">${ic.phone} Llamar al 107</a><button class="btn ghost" data-a="restart">No es eso, volver a empezar</button><p class="fine" style="margin-top:4px">Turnia no reemplaza una consulta de emergencia.</p></div>`;return h}
  if(S.complaint){h+=`<div class="bubble me">${S.complaint.replace(/</g,'&lt;')}</div>`;
   Q.forEach(([q,os],i)=>{if(i>step)return;h+=`<div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">${i==2?'Última pregunta: ':''}${q}<div class="sub" style="font-size:12px;margin-top:4px">Pregunta ${i+1} de 3</div></div></div>`;
    if(S.answers[i])h+=`<div class="bubble me">${S.answers[i]}</div>`;else h+=`<div class="col" style="gap:8px">${os.map(o=>`<button class="opt" data-ans="${o}">${o}</button>`).join('')}</div>`});}
- if(step===3){h+=urgent?`<div class="alert" style="background:var(--coralSoft)"><div style="flex:1"><b>Te recomiendo ir a una guardia ahora.</b><div class="sub" style="font-size:13px">Por lo que contás, conviene que te vean hoy en persona. Si es grave, llamá al 107.</div></div></div><button class="btn coral" data-a="restart">Volver a empezar</button>`
-  :`<div class="banner"><span style="color:var(--teal)">${ic.check}</span><b>Listo, ya tengo especialistas para vos.</b></div><div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Por lo que contás, te conviene ver a un <b>${S.spec.toLowerCase()}</b>. No es un diagnóstico.</div></div><button class="btn" data-go="opciones">Ver especialistas</button>`;}
+ if(step===3){h+=urgent?`<div class="alert" style="background:var(--coralSoft)"><div style="flex:1"><b>Te recomiendo ir a una guardia ahora.</b><div class="sub" style="font-size:13px">Por lo que contás, conviene que te vean hoy en persona. Si es grave, llamá al 107.</div></div></div><a class="btn coral" href="tel:107">Llamar al 107</a><button class="btn ghost" data-a="restart">Volver a empezar</button>`
+  :`<div class="banner"><span style="color:var(--teal)">${ic.check}</span><b>Listo, ya tengo especialistas para vos.</b></div><div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Por lo que contás, te conviene ver a ${PRO[S.spec]||'un especialista'}. No es un diagnóstico.</div></div><button class="btn" data-go="opciones">Ver especialistas</button>`;}
  h+=`</div>`;
  if(!S.complaint)h+=`<div style="position:sticky;bottom:0;padding-top:16px"><form class="inputbar" id="say"><button type="button" class="mic" data-a="voz" aria-label="Hablar" style="background:var(--tealSoft,#e3f3ef);color:var(--teal)">${ic.mic}</button><input id="cq" type="text" placeholder="Ej.: me duele la rodilla" autocomplete="off"><button class="mic" type="submit" aria-label="Enviar">${ic.send}</button></form><div class="chips" style="margin-top:10px">${['Me duele la rodilla','Tengo fiebre y dolor de garganta','Me salió algo en la piel'].map(c=>`<button class="pill" data-ask="${c}">${c}</button>`).join('')}</div></div>`;
  return h},
 opciones:()=>{let L=D.filter(d=>d.s===S.spec);L.sort((a,b)=>S.sort==='precio'?a.p-b.p:S.sort==='cerca'?a.km-b.km:a.soon-b.soon);const min=Math.min(...L.map(d=>d.p));
- return `<div class="aura" style="height:240px"></div>${backBtn('Opciones')}<div class="row" style="align-items:flex-start"><div class="orb" style="width:40px;height:40px"></div><div><h2 style="font-size:28px">Te sugiero ${S.spec==='Traumatología'?'un traumatólogo':S.spec.toLowerCase()}</h2><p class="sub" style="margin:6px 0 0">Ordenados ${S.sort==='precio'?'por precio':S.sort==='cerca'?'por distancia':'por el turno más próximo'}.</p></div></div>
+ return `<div class="aura" style="height:240px"></div>${backBtn('Opciones')}<div class="row" style="align-items:flex-start"><div class="orb" style="width:40px;height:40px"></div><div><h2 style="font-size:28px">Te sugiero ${(PRO[S.spec]||'un especialista').replace(/<\/?b>/g,'')}</h2><p class="sub" style="margin:6px 0 0">Ordenados ${S.sort==='precio'?'por precio':S.sort==='cerca'?'por distancia':'por el turno más próximo'}.</p></div></div>
  <div class="chips" style="margin:16px -20px 8px">${[['pronto','Más pronto'],['cerca','Más cerca'],['precio','Menor precio']].map(([k,l])=>`<button class="pill ${S.sort===k?'on':''}" data-sort="${k}">${l}</button>`).join('')}</div>
  <p style="margin:4px 0 12px"><b>${L.length} opciones</b> <span style="color:var(--teal);font-weight:600">· desde ${money(min)}</span></p>
  <div class="col">${L.map((d,i)=>docCard(d,i===0&&S.sort==='pronto')).join('')||'<p class="sub">Todavía no hay profesionales de esta especialidad en tu zona.</p>'}</div>`},
@@ -232,16 +250,15 @@ hoy:()=>{const L=[...D].filter(d=>d.soon<=1).sort((a,b)=>a.soon-b.soon||a.p-b.p)
 perfil:()=>{const d=D.find(x=>x.id===S.doc);const pos=Math.max(0,Math.min(100,(d.p-35000)/200));
  return `<div class="aura" style="height:300px"></div>${backBtn('')}
  <div style="display:grid;place-items:center;margin:4px 0 14px">${avatar(d,110)}</div><h1 style="font-size:36px;text-align:center">${d.n}</h1><p class="sub" style="text-align:center;margin:6px 0 12px">${d.sub} · Córdoba</p>
- <div class="row" style="justify-content:center;flex-wrap:wrap;gap:6px"><span class="tag pill" style="min-height:30px;padding:4px 10px;background:var(--soft);border:0">${ic.check}${d.mp}</span><span class="tag pill" style="min-height:30px;padding:4px 10px;background:var(--soft);border:0">${ic.check}Sin sanciones</span>${d.friends?`<span class="pill" style="min-height:30px;padding:4px 10px">${d.friends} contactos la recomiendan</span>`:''}</div>
+ <div class="row" style="justify-content:center;flex-wrap:wrap;gap:6px"><span class="tag pill" style="min-height:30px;padding:4px 10px;background:var(--soft);border:0">${ic.check}${d.mp}</span><span class="tag pill" style="min-height:30px;padding:4px 10px;background:var(--soft);border:0">${ic.check}Sin sanciones</span>${d.friends?`<span class="pill" style="min-height:30px;padding:4px 10px">${recs(d)}</span>`:''}</div>
  <div class="card" style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center"><div><b>${money(d.p)}</b><div class="sub" style="font-size:12px">la consulta</div></div><div><b>${d.yrs} años</b><div class="sub" style="font-size:12px">de experiencia</div></div><div><b>${d.wait} min</b><div class="sub" style="font-size:12px">espera promedio</div></div></div>
  ${d.s==='Traumatología'?`<div class="card" style="margin-top:12px"><b class="tag" style="font-size:14px">${ic.check} Precio dentro del rango habitual en Córdoba</b><div class="range"><i style="left:${pos}%"></i></div><div class="row between sub" style="font-size:12px"><span>$35.000</span><span style="color:var(--teal)">${money(d.p)} · esta consulta</span><span>$55.000</span></div></div>`:''}
  <div class="card" style="margin-top:12px;background:var(--soft);box-shadow:none"><small class="tag">POR QUÉ TE LO SUGIERO</small><p style="margin:4px 0 0">${d.why}</p></div>
  <div class="card" style="margin-top:12px"><div class="row"><b style="font-size:28px">${d.r.toLocaleString('es-AR')}</b><div><div class="stars">★★★★★</div><div class="sub" style="font-size:12px">${d.rv} opiniones de pacientes verificados</div></div></div>
  <p style="background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0">"Me explicó todo y no me hizo esperar. El precio fue el que decía la app."<br><span class="sub" style="font-size:12px">Carla · nov 2026</span></p><div class="tag" style="margin-top:8px">${ic.check} Solo opina quien se atendió con un turno de Turnia.</div></div>
- <div class="sec"><h3>${d.when} · ${d.sede}</h3></div><div class="slots">${d.slots.map(s=>`<button class="${S.slot===s?'on':''}" data-slot="${s}">${s}</button>`).join('')}</div>
- <div style="margin-top:18px"><button class="btn" data-a="reserve">${S.slot?`Reservar ${d.when.toLowerCase()} · ${S.slot}`:'Elegí un horario'}</button></div>`},
+ <div class="cta"><div class="row between" style="padding:2px 6px 0"><b style="font-size:14px">${d.when} · ${d.sede}</b><span class="sub" style="font-size:12px">${money(d.p)}</span></div><div class="slots" style="margin:8px 0 10px;padding:0 4px">${d.slots.map(s=>`<button class="${S.slot===s?'on':''}" data-slot="${s}">${s}</button>`).join('')}</div><button class="btn" data-a="reserve">${S.slot?`Reservar ${d.when.toLowerCase()} · ${S.slot}`:'Elegí un horario'}</button></div>`},
 confirmado:()=>{const a=S.appts[S.appts.length-1];const d=D.find(x=>x.id===a.doc);
- return `<div class="aura"></div><div style="display:grid;place-items:center;margin:30px 0 16px"><div class="av" style="width:96px;height:96px;background:var(--teal);color:#fff;font-size:40px">✓</div></div>
+ return `<div class="aura"></div><div style="display:grid;place-items:center;margin:calc(30px + env(safe-area-inset-top)) 0 16px"><div class="av" style="width:96px;height:96px;background:var(--teal);color:#fff;font-size:40px">✓</div></div>
  <h1 style="text-align:center">Listo, <em>${a.who==='Para mí'?'Tomás':a.who.split(' ')[0]}.</em></h1><p class="sub" style="text-align:center">Tu turno con ${d.n} está confirmado.</p>
  <div class="card" style="margin-top:18px"><div class="row">${avatar(d)}<div><h3>${d.n}</h3><div class="sub">${d.sub}</div></div></div><hr style="border:0;border-top:1px dashed var(--line);margin:14px 0">
  <div class="grid2"><div><div class="sub" style="font-size:12px">Fecha</div><b>${a.day==='MAÑ'?'Mañana':a.day+' '+a.num}</b></div><div><div class="sub" style="font-size:12px">Hora</div><b>${a.time}</b></div><div><div class="sub" style="font-size:12px">Lugar</div><b>${d.sede}</b></div><div><div class="sub" style="font-size:12px">Pago</div><b>${a.pay==='app'?'Pagado en la app':'En el consultorio'}</b></div></div></div>
@@ -313,12 +330,17 @@ function voz(){if(VZ)return;const ov=document.createElement('div');ov.className=
 function closeVoz(){if(!VZ)return;try{VZ.on=false;VZ.rec&&VZ.rec.abort()}catch(_){}clearInterval(VZ.sim);cancelAnimationFrame(VZ.raf);try{VZ.stream&&VZ.stream.getTracks().forEach(t=>t.stop());VZ.an&&VZ.an.close()}catch(_){}VZ.ov.remove();VZ=null}
 function say(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.rate=1.02;const v=speechSynthesis.getVoices().find(x=>/es[-_](AR|419|MX|US)/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
 function render(){const v=S.stack[S.stack.length-1];const app=$('#app');const main=['inicio','turnos','recetas','familia'].includes(v);
- app.innerHTML=`<div class="screen" id="scr">${V[v]()}</div>${main||v==='confirmado'?tabs():''}`;
- const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);q.addEventListener('input',e=>{S.query=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.setSelectionRange(p,p)})}
+ if(!$('#scr')){app.innerHTML=`<div class="screen" id="scr"></div>${tabs()}`;$('#scr').addEventListener('scroll',e=>{e.target.classList.toggle('scrolled',e.target.scrollTop>8)},{passive:true})}
+ const sc=$('#scr');sc.dataset.v=v;const same=S.view===v;const keep=same?sc.scrollTop:0;S.view=v;
+ sc.innerHTML=V[v]();sc.scrollTop=keep;sc.classList.toggle('scrolled',keep>8);
+ if(!same){sc.classList.remove('fwd','bwd','fade');void sc.offsetWidth;sc.classList.add(S.dir||'fade')}
+ const nav=$('.tabs');const showNav=main||v==='confirmado';nav.classList.toggle('hide',!showNav);const ti=TABS.findIndex(x=>x[0]===S.tab);nav.style.setProperty('--i',Math.max(0,ti));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+ const q=$('#q');if(q){if(!same)setTimeout(()=>q.focus({preventScroll:true}),350);else q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length);q.addEventListener('input',e=>{S.query=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.setSelectionRange(p,p)})}
  if(v==='asistente'&&S.voice&&S.complaint){const bs=[...document.querySelectorAll('#scr .bubble:not(.me)')];const last=bs[bs.length-1];const key=S.answers.length+'|'+S.complaint;if(last&&S.spoke!==key){S.spoke=key;say(last.innerText.replace(/Pregunta \d de 3/,''))}}
  const f=$('#say');if(f)f.addEventListener('submit',e=>{e.preventDefault();const t=$('#cq').value.trim();if(t)ask(t)})}
-function ask(t){S.complaint=t;S.answers=[];const l=t.toLowerCase();S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|bebé/.test(l)?'Pediatría':'Clínica médica';
- if(S.stack[S.stack.length-1]!=='asistente')go('asistente');else render()}
+const RED=/pecho|falta de aire|no puedo respirar|me ahogo|desmay|convuls|sangr|paraliz|no puedo mover (la cara|el brazo)|cara torcida|no puedo hablar|me quiero morir|suicid|quemadura grave|accidente|golpe en la cabeza|vomito sangre|vómito sangre/;
+function ask(t){S.complaint=t;S.answers=[];const l=t.toLowerCase();S.red=RED.test(l);S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|bebé/.test(l)?'Pediatría':'Clínica médica';
+ if(S.stack[S.stack.length-1]!=='asistente')go('asistente');else{render();setTimeout(()=>{const s=$('#scr');s.scrollTo({top:s.scrollHeight,behavior:'smooth'})},60)}}
 $('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-a],[data-doc],[data-spec],[data-chip],[data-ask],[data-ans],[data-sort],[data-slot],[data-cancel]');if(!t)return;const d=t.dataset;
  if(d.go){if(d.go==='asistente'){S.complaint='';S.answers=[];S.voice=false}go(d.go)}
  else if(d.tab)tab(d.tab);
@@ -339,7 +361,7 @@ $('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data
  else if(d.a==='renew'){S.renewed=true;render();toast('Receta renovada hasta el 10 de marzo.',()=>{S.renewed=false;render()})}
  else if(d.a==='copy'){try{navigator.clipboard.writeText('4821 7730 0192').then(()=>toast('Código copiado.'),()=>toast('Código: 4821 7730 0192'))}catch(_){toast('Código: 4821 7730 0192')}}
  else if(d.a==='forMom'){S.forWho='Graciela (mamá)';go('buscar')}
- else if(d.a==='restart'){S.complaint='';S.answers=[];S.voice=false;render()}});
+ else if(d.a==='restart'){S.complaint='';S.answers=[];S.voice=false;S.red=false;render();$('#scr').scrollTo({top:0,behavior:'smooth'})}});
 try{history.replaceState(snap(),'')}catch(_){}
 render();
 }
