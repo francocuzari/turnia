@@ -8,11 +8,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turnia">
 <title>Turnia — app web</title>
+<meta name="description" content="Turnia: sacá turno con médicos particulares, con precio final y un asistente que te orienta. Prototipo de Product Design con IA por Franco Cuzari.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Turnia · Médico particular, con turno y precio claro">
+<meta property="og:description" content="Prototipo creado de punta a punta con IA: research, diseño, código y publicación.">
+<meta property="og:url" content="https://francocuzari.github.io/turnia/">
+<meta property="og:image" content="https://francocuzari.github.io/turnia/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3'%3E%3Cstop offset='0' stop-color='%23e8fbf5'/%3E%3Cstop offset='.5' stop-color='%230d6e6b'/%3E%3Cstop offset='1' stop-color='%23d9573f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Prototipo funcional de Turnia, una app para sacar turnos con médicos particulares con precio claro. Se puede buscar, conversar con un asistente que hace preguntas de triage, comparar y ordenar por precio, reservar, ver turnos, recetas y la familia. Estilo de app móvil con verde azulado, tipografía serif editorial y un orbe animado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f3ee;--panel:#fff;--ink:#18211f;--mute:#5f6b68;--line:#e4e2da;--teal:#0d6e6b;--deep:#0a4f4c;--soft:#dcefe9;--coral:#d9573f;--coralSoft:#fbe5df;--saffron:#e7a73b;--serif:'Instrument Serif',Georgia,serif}
+:root{color-scheme:light;--bg:#f4f3ee;--panel:#fff;--ink:#18211f;--mute:#5f6b68;--line:#e4e2da;--teal:#0d6e6b;--deep:#0a4f4c;--soft:#dcefe9;--coral:#b03d27;--coralSoft:#fbe5df;--saffron:#e7a73b;--serif:'Instrument Serif',Georgia,serif}
 :root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -51,7 +59,7 @@ h3{font-size:17px;margin:0;font-weight:600}
 .price{font-weight:700}
 .muted{color:var(--mute)}
 .sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
-.sec a,.link{color:var(--teal);font-weight:600;font-size:14px;cursor:pointer}
+.sec a,.link{color:var(--teal);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .orb{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,transparent 22%),conic-gradient(from 0deg,#2fb39e,#9fdcc9,#f2c27a,#e98a6a,#3b8fb0,#2fb39e);filter:saturate(1.1);box-shadow:inset -8px -10px 24px #0a4f4c66,0 10px 30px #2fb39e55;animation:spin 14s linear infinite,breathe 4s ease-in-out infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{scale:1.06}}
 .search{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:22px;padding:10px;box-shadow:0 10px 30px #0d3b351c;width:100%;text-align:left}
@@ -103,17 +111,18 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 .qr{background:#fff;border-radius:14px;padding:8px;width:108px;flex:none}
 .toggle{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none}
 .toggle:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
+.toggle:before{content:'';position:absolute;inset:-10px}
 .toggle.on{background:var(--teal)}.toggle.on:after{left:21px}
 .bars{display:flex;justify-content:space-between;align-items:flex-end;height:60px;margin-top:12px}
-.bars div{width:28px;border-radius:6px;background:var(--teal)}
+.bars>div{width:34px}
 .toast .undo{background:none;border:0;color:#7fe0c4;font-weight:700;font-size:15px;padding:4px 6px;cursor:pointer}
 .toast{display:flex;align-items:center;gap:10px;position:absolute;left:20px;right:20px;bottom:calc(96px + env(safe-area-inset-bottom));background:#18211fe6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:16px;padding:14px;z-index:30;animation:up .3s}
 .urg{background:var(--coralSoft);border:1.5px solid #f3b6a8;border-radius:20px;padding:14px;animation:fadeup .3s}
 .urg b{color:#a63a26}
 .fine{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
 .date{background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;flex:none}
-.date b{display:block;font-size:26px;line-height:1}.date span{font-size:11px;color:var(--teal);font-weight:700}
-.stars{color:var(--saffron);letter-spacing:1px}
+.date b{display:block;font-size:26px;line-height:1}.date span{font-size:12px;color:var(--teal);font-weight:700}
+.stars{color:#a86b12;letter-spacing:1px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .voz{position:absolute;inset:0;z-index:40;background:radial-gradient(120% 80% at 50% 30%,#1d6b5e 0,#0c3d34 55%,#072820 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));animation:fade .3s}
@@ -279,7 +288,7 @@ familia:()=>`<div class="aura" style="height:240px"></div><div class="top"><h2>F
  <div class="card"><div class="row" style="gap:14px"><div class="date"><span>MAR</span><b>15</b><span>DIC</span></div><div style="flex:1"><div class="row between"><h3>Mastología</h3><span class="price">$50.000</span></div><div>9:00 · Dr. Ferreyra</div><div class="sub" style="font-size:12px">Consultorios Nueva Córdoba · a 12 km · paga en el consultorio</div></div></div>
  <hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="row"><div style="flex:1"><b>Recordatorio por WhatsApp</b><div class="sub" style="font-size:12px">Le llega un día antes, sin bajar la app</div></div><button class="toggle ${S.reminder?'on':''}" data-a="reminder" aria-label="Recordatorio por WhatsApp"></button></div><div class="sub" style="font-size:12px;margin-top:8px">Turno sacado por Tomás</div></div>
  <div class="card" style="margin-top:12px"><div class="row between"><div><b>Gasto en salud este año</b><div class="sub" style="font-size:12px">3 consultas y 1 teleconsulta · sin cuota mensual</div></div><b style="font-size:18px">$172.000</b></div>
- <div class="bars">${[['J',0],['A',50],['S',0],['O',36],['N',68],['D',18]].map(([m,v])=>`<div style="text-align:center;width:28px;background:none"><div style="height:${Math.max(4,v*.7)}px;border-radius:6px;background:${v?'var(--teal)':'var(--line)'}"></div><div class="sub" style="font-size:11px;margin-top:4px">${m}</div></div>`).join('')}</div></div>
+ <div class="bars">${[['Jul',0],['Ago',50],['Sep',0],['Oct',36],['Nov',68],['Dic',18]].map(([m,v])=>`<div style="text-align:center"><div style="height:${Math.max(4,v*.7)}px;border-radius:6px;background:${v?'var(--teal)':'var(--line)'}"></div><div class="sub" style="font-size:12px;margin-top:4px">${m}</div></div>`).join('')}</div></div>
  <button class="btn" style="margin-top:16px" data-a="forMom">Sacar turno para Graciela</button>`
 };
 function sheet(){const d=D.find(x=>x.id===S.doc);const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div><div class="grab"></div>
