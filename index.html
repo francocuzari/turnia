@@ -75,6 +75,7 @@ h3{font-size:17px;margin:0;font-weight:600}
 .slot .bd{position:absolute;left:10px;top:10px;background:#ffffffd9;backdrop-filter:blur(8px);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center}
 .slot .in{padding:10px 12px 12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.langsw{min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;background:#ffffffb8;border:1px solid #ffffffd0;box-shadow:0 4px 14px #0d3b3512;font-weight:700;font-size:13px;color:var(--deep);letter-spacing:.04em}
 .spec{display:flex;gap:10px;align-items:center;background:#ffffffd6;border-radius:18px;padding:12px;box-shadow:0 6px 20px #0d3b3510;text-align:left}
 .spec i{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#e3f3ee,#cfe9e1);box-shadow:inset 0 0 0 1px #ffffffb0,0 4px 10px #2fb39e1f;display:grid;place-items:center;font-style:normal;color:#14615a;font-weight:700;flex:none}
 .tabs{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:66px;border-radius:26px;background:linear-gradient(180deg,#ffffffb8,#ffffff8c);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border:1px solid #ffffffd9;box-shadow:0 14px 34px #0d3b352e,inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff66;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:15;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
@@ -155,6 +156,138 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 <body>
 <div class="phone" id="app"><p style="padding:40px">Cargando Turnia…</p></div>
 <script>
+(()=>{
+const KEY='turnia-lang';
+let L='es';
+try{const u=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem(KEY);L=(u||s||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'))==='en'?'en':'es'}catch(_){L=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'}
+window.LANG=L;
+const T={
+"Turnia":"Turnia","Ingresar":"Log in","Empezar":"Get started",
+"Médico particular, con turno y":"Private doctors, booked fast, with a","precio claro.":"clear price.",
+"Para cuando la prepaga ya no entra en el sueldo: pagás solo la consulta que usás y sabés cuánto sale antes de ir.":"For when health insurance no longer fits your paycheck: pay only for the visit you use, and know the price before you go.",
+"Turnos hoy y esta semana, cerca tuyo":"Appointments today and this week, near you","Precio final, sin cuota mensual":"Final price, no monthly fee","Matrícula verificada y recomendados por tus contactos":"Verified licenses, recommended by your contacts",
+"Prototipo educativo con datos de ejemplo.":"Educational prototype with sample data.","Prototipo educativo · datos de ejemplo":"Educational prototype · sample data",
+"Buenas noches,":"Good evening,","Tomás.":"Tomás.","Nueva Córdoba":"Nueva Córdoba",
+"¿No es urgente? Hay teleconsultas ahora desde $18.000 y 18 turnos libres mañana.":"Not urgent? Telehealth visits now from $18,000 and 18 open slots tomorrow.",
+"Contame qué te pasa":"Tell me what's going on","Contame qué te pasa…":"Tell me what's going on…","o buscá un médico, especialidad o estudio":"or search for a doctor, specialty or test",
+"Me duele la rodilla":"My knee hurts","Renovar una receta":"Renew a prescription","Turno para mamá":"Appointment for mom","Me salió algo en la piel":"Something showed up on my skin","Tengo fiebre y dolor de garganta":"I have a fever and a sore throat",
+"La receta de mamá vence en 3 días":"Mom's prescription expires in 3 days","La receta de Graciela vence en 3 días":"Graciela's prescription expires in 3 days","Enalapril 10 mg · renovala por teleconsulta":"Enalapril 10 mg · renew it via telehealth","renovala por teleconsulta":"renew it via telehealth","Renovar":"Renew",
+"Próximos turnos":"Upcoming appointments","Ver todos":"See all","Para Graciela (mamá)":"For Graciela (mom)","Graciela (mamá)":"Graciela (mom)",
+"Ahora y mañana, cerca tuyo":"Now and tomorrow, near you","Ahora y mañana":"Now and tomorrow","Especialidades":"Specialties","Precio desde":"Starting at",
+"Inicio":"Home","Turnos":"Appointments","Recetas":"Prescriptions","Familia":"Family","Buscar":"Search","Opciones":"Options","Asistente Turnia":"Turnia Assistant",
+"Clínica médica":"General medicine","Teleconsulta":"Telehealth","Pediatría":"Pediatrics","Dermatología":"Dermatology","Ginecología":"Gynecology","Traumatología":"Orthopedics","Otorrinolaringología":"ENT","Mastología":"Breast care",
+"Clínica médica por video":"General medicine by video","Clínico general":"General practitioner","Traumatología deportiva":"Sports orthopedics","Traumatología general":"General orthopedics","Rayos X en el lugar":"On-site X-rays","Otorrino":"ENT","Pediatra":"Pediatrician","Dermatología clínica":"Clinical dermatology",
+"Ahora":"Now","Mañana":"Tomorrow","Hoy":"Today","en 15 min":"in 15 min","Online":"Online",
+"Matrícula verificada":"Verified license","Habilitación verificada":"Verified facility","Sin sanciones":"No sanctions",
+"No hace falta ir a la guardia.":"No need to go to the ER.","¿No es una emergencia?":"Not an emergency?",
+"Precio final, sin sorpresas.":"Final price, no surprises.","Más pronto":"Soonest","Más cerca":"Nearest","Menor precio":"Lowest price",
+"Ordenados por el turno más próximo.":"Sorted by soonest appointment.","Ordenados por distancia.":"Sorted by distance.","Ordenados por precio.":"Sorted by price.",
+"Mejor coincidencia para vos":"Best match for you","No guardamos el audio, solo el texto.":"We don't store audio, only the text.","Ver mapa":"See map","Ver lista":"See list",
+"la consulta":"per visit","de experiencia":"of experience","espera promedio":"average wait",
+"Precio dentro del rango habitual en Córdoba":"Price within the usual range in Córdoba","POR QUÉ TE LO SUGIERO":"WHY I SUGGEST THIS",
+"\"Me explicó todo y no me hizo esperar. El precio fue el que decía la app.\"":"\"She explained everything and didn't keep me waiting. The price was exactly what the app said.\"",
+"Solo opina quien se atendió con un turno de Turnia.":"Only people who booked through Turnia can leave a review.",
+"Elegí un horario":"Pick a time","¿Para quién es el turno?":"Who is the appointment for?","Para mí":"For me","Otra":"Someone else","¿Cómo querés pagar?":"How do you want to pay?",
+"En el consultorio":"At the office","Pagás al terminar la consulta.":"Pay when the visit ends.","Ahora, garantizado":"Now, guaranteed","Si te atienden 30 min tarde, te devolvemos el 20%.":"If you're seen 30 min late, we refund 20%.",
+"Adjuntar orden médica":"Attach a doctor's order","Opcional · foto, PDF o WhatsApp":"Optional · photo, PDF or WhatsApp",
+"Cancelás o cambiás gratis hasta 24 h antes.":"Cancel or reschedule for free up to 24 h before.",
+"Listo,":"All set,","Fecha":"Date","Hora":"Time","Lugar":"Place","Pago":"Payment","Pagado en la app":"Paid in the app",
+"Check-in automático":"Automatic check-in","Avisamos que llegaste por vos.":"We let them know you've arrived.","Ver mis turnos":"See my appointments","Agregar al calendario":"Add to calendar",
+"Cancelar turno":"Cancel appointment","Sacar otro turno":"Book another appointment","No tenés turnos.":"You have no appointments.","Sacá uno":"Book one",
+"RECETA ELECTRÓNICA":"E-PRESCRIPTION","Paciente":"Patient","DNI":"ID","Médica":"Doctor","Válida hasta":"Valid until","Código de receta":"Prescription code",
+"No hace falta imprimirla: mostrá el QR o tu DNI en la farmacia.":"No need to print it: show the QR code or your ID at the pharmacy.","Copiar código para la farmacia":"Copy code for the pharmacy",
+"1 caja × 30 comprimidos · tratamiento crónico":"1 box × 30 tablets · long-term treatment","Renovada en 14 minutos":"Renewed in 14 minutes",
+"Mamá · sin prepaga desde marzo de 2025":"Mom · no health insurance since March 2025","Agregar":"Add","Vos":"You",
+"Recordatorio por WhatsApp":"WhatsApp reminder","Le llega un día antes, sin bajar la app":"She gets it a day before, no app needed","Turno sacado por Tomás":"Booked by Tomás",
+"Gasto en salud este año":"Health spending this year","3 consultas y 1 teleconsulta · sin cuota mensual":"3 visits and 1 telehealth · no monthly fee","Sacar turno para Graciela":"Book for Graciela","Control anual":"Annual checkup",
+"Hola, Tomás. Contame qué te pasa y te digo a quién ver, cuándo y cuánto sale.":"Hi, Tomás. Tell me what's going on and I'll tell you who to see, when, and how much it costs.",
+"¿Desde cuándo te pasa?":"How long has this been happening?","¿Cómo empezó?":"How did it start?","¿Tenés alguno de estos síntomas?":"Do you have any of these symptoms?","Última pregunta:":"Last question:",
+"Hace unos días":"A few days ago","Hace más de un mes":"More than a month ago","Por un golpe o un esfuerzo":"From a hit or strain","Sin motivo claro":"No clear reason",
+"No puedo apoyar o mover":"I can't put weight on it or move it","Hinchazón fuerte o deformación":"Severe swelling or deformity","Fiebre o calor intenso en la zona":"Fever or intense heat in the area","Ninguno de estos":"None of these",
+"Listo, ya tengo especialistas para vos.":"Done, I have specialists for you.","Ver especialistas":"See specialists","Volver a empezar":"Start over",
+"Por lo que contás, te conviene ver a un":"Based on what you told me, you should see",". No es un diagnóstico.":". This isn't a diagnosis.",
+"traumatólogo":"an orthopedist","dermatólogo":"a dermatologist","médico clínico":"a general practitioner","otorrino":"an ENT doctor","pediatra":"a pediatrician","médico por teleconsulta":"a doctor via telehealth",
+"Te sugiero un traumatólogo":"I suggest an orthopedist","Te sugiero un dermatólogo":"I suggest a dermatologist","Te sugiero un médico clínico":"I suggest a general practitioner","Te sugiero un pediatra":"I suggest a pediatrician","Te sugiero un médico por teleconsulta":"I suggest a telehealth doctor","Te sugiero un especialista":"I suggest a specialist","Te sugiero un otorrino":"I suggest an ENT doctor",
+"Por lo que contás, conviene que te vean hoy en persona. Si es grave, llamá al 107.":"Based on what you told me, you should be seen in person today. If it's serious, call 107.",
+"Te recomiendo ir a una guardia ahora.":"I recommend going to an ER now.","Esto puede ser una urgencia.":"This may be an emergency.",
+"Por lo que contás, no esperes un turno: llamá al 107 o andá a la guardia más cercana ahora.":"Based on what you told me, don't wait for an appointment: call 107 or go to the nearest ER now.",
+"Llamar al 107":"Call 107","No es eso, volver a empezar":"That's not it, start over","Turnia no reemplaza una consulta de emergencia.":"Turnia doesn't replace emergency care.",
+"No reemplaza a una guardia: en una emergencia llamá al 107.":"It doesn't replace an ER: in an emergency, call 107.",
+"No encontramos nada. Probá con una especialidad o contale al asistente qué te pasa.":"Nothing found. Try a specialty or tell the assistant what's going on.",
+"Todavía no hay profesionales de esta especialidad en tu zona.":"There are no doctors for this specialty in your area yet.",
+"Modo voz":"Voice mode","Hablá como en una llamada":"Talk like you're on a call","Te escucho":"I'm listening","En pausa":"Paused","Modo demo":"Demo mode","Pausar":"Pause","Listo":"Done","Escribir":"Type",
+"Me lesioné la rodilla entrenando, desde el sábado me duele al bajar escaleras":"I hurt my knee training; since Saturday it hurts going down stairs",
+"No guardamos el audio, solo el texto.":"We don't store audio, only the text.","Deshacer":"Undo",
+"Turno reservado.":"Appointment booked.","Reserva deshecha.":"Booking undone.","Turno cancelado.":"Appointment canceled.","Elegí un horario primero.":"Pick a time first.",
+"Check-in automático activado.":"Automatic check-in on.","Check-in automático desactivado.":"Automatic check-in off.","Turno agregado a tu calendario (simulado).":"Added to your calendar (simulated).",
+"Receta renovada hasta el 10 de marzo.":"Prescription renewed until March 10.","Código copiado.":"Code copied.",
+"Atiende lesiones deportivas de rodilla, tiene turno mañana y está a 2,1 km.":"Treats sports knee injuries, has a slot tomorrow and is 2.1 km away.",
+"Podés hacerte la placa en el mismo lugar.":"You can get the X-ray at the same place.","Es la opción de menor precio.":"It's the lowest-priced option.",
+"Es el clínico más cercano con turno mañana temprano.":"The nearest GP with an early slot tomorrow.","Te atiende ahora desde tu casa y emite receta electrónica.":"Sees you now from home and issues e-prescriptions.",
+"Tiene turno mañana a primera hora.":"Has a first-thing slot tomorrow.","Muy recomendada por familias de tu zona.":"Highly recommended by families in your area.","Primer turno disponible en dermatología.":"First available dermatology slot.","Ya atiende a Graciela.":"Already treats Graciela.",
+"Desde tu casa":"From home","Centro":"Downtown","Consultorios Nueva Córdoba":"Nueva Córdoba Offices","paga en el consultorio":"pays at the office",
+"Para vos":"For you","¿Te ayudo a elegir?":"Want help choosing?",
+"Navegación principal":"Main navigation","Volver":"Back","Cerrar":"Close","Dictar":"Dictate","Enviar":"Send","Hablar":"Talk","Hablar con el asistente":"Talk to the assistant",
+"Ej.: me duele la rodilla":"E.g.: my knee hurts","Médico, especialidad o qué te pasa":"Doctor, specialty or what's going on",
+"Jul":"Jul","Ago":"Aug","Sep":"Sep","Oct":"Oct","Nov":"Nov","Dic":"Dec","DIC":"DEC","MAR":"TUE","VIE":"FRI","LUN":"MON","Lun 14":"Mon 14","Mar 15":"Tue 15"
+};
+const R=[
+[/^desde \$([\d.]+)$/,(m,a)=>'from $'+a],
+[/^(\d+) opciones$/,(m,a)=>a+(a==='1'?' option':' options')],[/^(\d+) resultados$/,(m,a)=>a+(a==='1'?' result':' results')],
+[/^(\d+) profesionales te atienden$/,(m,a)=>a+' doctors can see you'],
+[/^(\d+) opiniones de pacientes verificados$/,(m,a)=>a+' verified patient reviews'],
+[/^(\d+) años$/,(m,a)=>a+' years'],
+[/^(\d+) contactos? tuyos? (?:la|lo) recomiendan?$/,(m,a)=>a==='1'?'1 of your contacts recommends':a+' of your contacts recommend'],
+[/^Pregunta (\d) de (\d)$/,(m,a,b)=>'Question '+a+' of '+b],
+[/^Reservar (.+?) · (.+)$/,(m,a,b)=>'Book '+tx(a[0].toUpperCase()+a.slice(1)).toLowerCase()+' · '+b],
+[/^Confirmar turno · (.+)$/,(m,a)=>'Confirm appointment · '+a],
+[/^Tu turno con (.+) está confirmado\.$/,(m,a)=>'Your appointment with '+a+' is confirmed.'],
+[/^Teleconsulta con la (.+), ahora, (.+)$/,(m,a,b)=>'Telehealth with '+a+', now, '+b],
+[/^Sede ([^·]+)$/,(m,a)=>a+' office'],[/^a ([\d,]+) km$/,(m,a)=>a+' km away'],
+[/^(.+) · precio final, sin extras$/,(m,a)=>a+' · final price, no extras'],[/^(.+) · esta consulta$/,(m,a)=>a+' · this visit'],
+[/^Mañana (\d+:\d+)$/,(m,a)=>'Tomorrow '+a],[/^Mañana, (.+)$/,(m,a)=>'Tomorrow, '+a],
+[/^Para (.+)$/,(m,a)=>'For '+tx(a)],
+[/^Te sugiero (.+)$/,(m,a)=>'I suggest '+tx(a)],
+[/^(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic) (\d{4})$/,(m,d,mo,y)=>MO[mo]+' '+d+', '+y],
+[/^(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic) (\d{4})$/,(m,mo,y)=>MO[mo]+' '+y],
+[/^¿Te ayudo a elegir\? Te hago 3 preguntas y te sugiero (.+?)\.?$/,(m,a)=>'Want help choosing? I\'ll ask 3 questions and suggest '+ci(a).toLowerCase()+'.'],
+[/^· desde (.+)$/,(m,a)=>'· from '+a],
+[/^¿No es urgente\? Hay teleconsultas ahora desde (\$[\d.]+) y (\d+) turnos libres mañana\.$/,(m,a,b)=>'Not urgent? Telehealth visits now from '+a+' and '+b+' open slots tomorrow.'],
+[/^Última pregunta: (.+)$/,(m,a)=>'Last question: '+tx(a)],
+[/^([^\p{L}\p{N}$¿"(]{1,3}) (.+)$/u,(m,a,b)=>a+' '+tx(b)],
+];
+const ci=a=>{const k=Object.keys(T).find(k=>k.toLowerCase()===a.toLowerCase());return k?T[k]:a};
+const MO={ene:'Jan',feb:'Feb',mar:'Mar',abr:'Apr',may:'May',jun:'Jun',jul:'Jul',ago:'Aug',sep:'Sep',oct:'Oct',nov:'Nov',dic:'Dec'};
+const num=s=>s.replace(/\$(\d{1,3}(?:\.\d{3})+)/g,(m,a)=>'$'+a.replace(/\./g,',')).replace(/(\d),(\d) ?km/g,'$1.$2 km').replace(/^(\d),(\d)$/,'$1.$2').replace(/\bDra\. /g,'Dr. ').replace(/\(mamá\)/g,'(mom)');
+function tx(s){
+ if(T[s]!==undefined)return num(T[s]);
+ for(const [re,f] of R){const m=s.match(re);if(m)return num(f(...m))}
+ if(s.includes(' · ')){const p=s.split(' · ');const o=p.map(x=>tx(x));if(o.join(' · ')!==s)return o.join(' · ')}
+ return num(s);
+}
+window.tx=tx;
+const ATTR=['placeholder','aria-label','title'];
+function trText(n){const v=n.nodeValue;const t=v.trim();if(!t)return;const o=tx(t);if(o!==t){const lead=v.match(/^\s*/)[0],trail=v.match(/\s*$/)[0];n.nodeValue=lead+o+trail}}
+function trEl(el){
+ if(el.nodeType===3){const pt=el.parentNode;if(pt&&/^(SCRIPT|STYLE)$/.test(pt.tagName))return;trText(el);return}
+ if(el.nodeType!==1||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+ ATTR.forEach(a=>{const v=el.getAttribute&&el.getAttribute(a);if(v){const o=tx(v.trim());if(o!==v.trim())el.setAttribute(a,o)}});
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
+ while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode&&/SCRIPT|STYLE/.test(n.parentNode.tagName))continue;trText(n)}else ATTR.forEach(a=>{const v=n.getAttribute(a);if(v){const o=tx(v.trim());if(o!==v.trim())n.setAttribute(a,o)}})}
+}
+let busy=false;
+const mo=new MutationObserver(ms=>{if(L!=='en'||busy)return;busy=true;try{ms.forEach(m=>{if(m.type==='characterData'){const pt=m.target.parentNode;if(!(pt&&/^(SCRIPT|STYLE)$/.test(pt.tagName)))trText(m.target)}else m.addedNodes.forEach(trEl)})}finally{busy=false}});
+function apply(){document.documentElement.lang=L;if(L==='en'){busy=true;trEl(document.body);busy=false}}
+const start=()=>{if(window.__trOn)return;window.__trOn=1;mo.observe(document.body,{subtree:true,childList:true,characterData:true});apply()};
+window.setLang=l=>{try{localStorage.setItem(KEY,l)}catch(_){};const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u.toString())};
+// English input → Spanish keywords so search and the assistant understand both
+const KW=[[/knee/,'rodilla'],[/ankle/,'tobillo'],[/back pain|my back|\bback\b/,'espalda'],[/shoulder/,'hombro'],[/hit|fell|fall|strain|injur/,'golpe'],[/skin|rash|pimple|spot|mole/,'piel'],[/\bear\b|ears/,'oído'],[/throat/,'garganta'],[/fever/,'fiebre'],[/kid|child|son|daughter|baby|pediatric/,'hijo'],[/chest/,'pecho'],[/can'?t breathe|short(ness)? of breath|breath/,'falta de aire'],[/faint|pass(ed)? out/,'desmay'],[/seizure/,'convuls'],[/bleed|blood/,'sangr'],[/suicid|kill myself|want to die/,'suicid'],[/accident/,'accidente'],[/head (injury|hit)/,'golpe en la cabeza'],[/prescription|refill/,'receta'],[/orthoped/,'traumatología'],[/dermatolog/,'dermatología'],[/pediatrician/,'pediatría'],[/telehealth|video/,'teleconsulta'],[/general practitioner|\bgp\b|doctor/,'clínica']];
+window.kwES=s=>{if(L!=='en')return s;const l=s.toLowerCase();const add=KW.filter(([re])=>re.test(l)).map(([,w])=>w);return add.length?s+' '+add.join(' '):s};
+document.addEventListener('DOMContentLoaded',start);if(document.readyState!=='loading')start();
+})();
+
+</script>
+<script>
 {
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toLocaleString('es-AR');
@@ -211,7 +344,7 @@ function qr(){let s=4821;const r=()=>(s=(s*9301+49297)%233280)/233280;let o='';c
  return `<svg viewBox="0 0 21 21" width="92" height="92" fill="#18211f">${o}</svg>`}
 const V={
 bienvenida:()=>`<div class="aura" style="height:520px"></div>
- <div class="top"><span style="font-family:var(--serif);font-size:26px">Turnia</span><button class="link" data-go="inicio">Ingresar</button></div>
+ <div class="top"><span style="font-family:var(--serif);font-size:26px">Turnia</span><span class="row" style="gap:6px"><button class="langsw" onclick="setLang(LANG==='en'?'es':'en')" aria-label="${LANG==='en'?'Ver en español':'View in English'}">${LANG==='en'?'ES':'EN'}</button><button class="link" data-go="inicio">Ingresar</button></span></div>
  <div style="display:grid;place-items:center;margin:26px 0 30px"><div class="orb" style="width:150px;height:150px"></div></div>
  <h1>Médico particular, con turno y <em>precio claro.</em></h1>
  <p class="sub" style="font-size:16px;margin:14px 0 22px">Para cuando la prepaga ya no entra en el sueldo: pagás solo la consulta que usás y sabés cuánto sale antes de ir.</p>
@@ -233,8 +366,8 @@ inicio:()=>{const now=['paz','aguirre','alberdi','mendez'].map(i=>D.find(d=>d.id
  <div class="sec"><h3>Especialidades</h3><span class="sub">Precio desde</span></div>
  <div class="grid2">${SPECS.map(([s,p])=>`<button class="spec" data-spec="${s}"><i>${spIc(s)}</i><div><b style="font-size:14px">${s}</b><div class="sub" style="font-size:12px">desde ${money(p)}</div></div></button>`).join('')}</div>
  <p class="fine">Prototipo educativo · datos de ejemplo</p>`},
-buscar:()=>{const q=S.query.trim().toLowerCase();const map={rodilla:'Traumatología',tobillo:'Traumatología',espalda:'Traumatología',garganta:'Clínica médica',fiebre:'Clínica médica',piel:'Dermatología',granos:'Dermatología',oido:'Otorrinolaringología','oído':'Otorrinolaringología',nene:'Pediatría',hijo:'Pediatría'};
- const hint=Object.keys(map).find(k=>q.includes(k));const res=q?D.filter(d=>(d.n+' '+d.s+' '+d.sub).toLowerCase().includes(q)||(hint&&d.s===map[hint])):[];
+buscar:()=>{const q=S.query.trim().toLowerCase();const qk=kwES(q).toLowerCase();const xw=qk.slice(q.length).trim().split(' ').filter(Boolean);const map={rodilla:'Traumatología',tobillo:'Traumatología',espalda:'Traumatología',garganta:'Clínica médica',fiebre:'Clínica médica',piel:'Dermatología',granos:'Dermatología',oido:'Otorrinolaringología','oído':'Otorrinolaringología',nene:'Pediatría',hijo:'Pediatría'};
+ const hint=Object.keys(map).find(k=>qk.includes(k));const res=q?D.filter(d=>{const h=(d.n+' '+d.s+' '+d.sub).toLowerCase();return h.includes(q)||xw.some(w=>h.includes(w))||(hint&&d.s===map[hint])}):[];
  return `${backBtn('Buscar')}<div class="inputbar">${ic.search}<input id="q" type="text" placeholder="Médico, especialidad o qué te pasa" value="${S.query.replace(/"/g,'&quot;')}" autocomplete="off"><button class="mic" data-a="voz" aria-label="Dictar">${ic.mic}</button></div>
  ${hint?`<button class="banner" style="margin-top:12px" data-ask="${S.query.replace(/"/g,'&quot;')}"><div class="orb" style="width:28px;height:28px"></div><span style="flex:1">¿Te ayudo a elegir? Te hago 3 preguntas y te sugiero ${map[hint].toLowerCase()}.</span><b style="color:var(--teal)">›</b></button>`:''}
  ${q?`<div class="sec"><h3>${res.length} resultados</h3></div><div class="col">${res.map(d=>docCard(d)).join('')||'<p class="sub">No encontramos nada. Probá con una especialidad o contale al asistente qué te pasa.</p>'}</div>`
@@ -330,7 +463,7 @@ function voz(){if(VZ)return;const ov=document.createElement('div');ov.className=
  const tick=()=>{if(!VZ)return;let sum=0;bars.forEach((b,i)=>{const v=level(i);sum+=v;b.style.height=(6+v*36)+'px'});orb.style.transform=`scale(${1+sum/bars.length*.12})`;VZ.raf=requestAnimationFrame(tick)};tick();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const simulate=()=>{const phrase='Me lesioné la rodilla entrenando, desde el sábado me duele al bajar escaleras';const w=phrase.split(' ');let i=0;VZ.sim=setInterval(()=>{if(!VZ||!VZ.on)return;i++;setTxt(w.slice(0,i).join(' '),'');if(i>=w.length){clearInterval(VZ.sim);$('#vs').textContent='Listo para enviar'}},260)};
- if(SR){try{const r=new SR();r.lang='es-AR';r.interimResults=true;r.continuous=true;let fin='';
+ if(SR){try{const r=new SR();r.lang=LANG==='en'?'en-US':'es-AR';r.interimResults=true;r.continuous=true;let fin='';
    r.onresult=e=>{VZ.heard=true;let it='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t}setTxt(fin,it)};
    r.onerror=e=>{if(!VZ)return;if(!VZ.text){$('#vs').textContent='Modo demo';simulate()}};
    r.onend=()=>{if(VZ&&VZ.on&&!VZ.sim&&VZ.heard){try{r.start()}catch(_){}}};
@@ -342,7 +475,7 @@ function voz(){if(VZ)return;const ov=document.createElement('div');ov.className=
   if(v==='kb'){closeVoz();if(S.stack[S.stack.length-1]!=='asistente'){S.complaint='';S.answers=[];go('asistente')}setTimeout(()=>{const c=$('#cq');if(c)c.focus()},100)}
   if(v==='ok'){const t=(VZ.text||'').trim()||'Me lesioné la rodilla entrenando, desde el sábado';closeVoz();S.voice=true;ask(t)}})}
 function closeVoz(){if(!VZ)return;try{VZ.on=false;VZ.rec&&VZ.rec.abort()}catch(_){}clearInterval(VZ.sim);cancelAnimationFrame(VZ.raf);try{VZ.stream&&VZ.stream.getTracks().forEach(t=>t.stop());VZ.an&&VZ.an.close()}catch(_){}VZ.ov.remove();VZ=null}
-function say(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.rate=1.02;const v=speechSynthesis.getVoices().find(x=>/es[-_](AR|419|MX|US)/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
+function say(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG==='en'?'en-US':'es-AR';u.rate=1.02;const vs=speechSynthesis.getVoices();const v=LANG==='en'?vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang)):vs.find(x=>/es[-_](AR|419|MX|US)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
 function render(){const v=S.stack[S.stack.length-1];const app=$('#app');const main=['inicio','turnos','recetas','familia'].includes(v);
  if(!$('#scr')){app.innerHTML=`<div class="screen" id="scr"></div>${tabs()}`;$('#scr').addEventListener('scroll',e=>{e.target.classList.toggle('scrolled',e.target.scrollTop>8)},{passive:true})}
  const sc=$('#scr');sc.dataset.v=v;const same=S.view===v;const keep=same?sc.scrollTop:0;S.view=v;
@@ -353,7 +486,7 @@ function render(){const v=S.stack[S.stack.length-1];const app=$('#app');const ma
  if(v==='asistente'&&S.voice&&S.complaint){const bs=[...document.querySelectorAll('#scr .bubble:not(.me)')];const last=bs[bs.length-1];const key=S.answers.length+'|'+S.complaint;if(last&&S.spoke!==key){S.spoke=key;say(last.innerText.replace(/Pregunta \d de 3/,''))}}
  const f=$('#say');if(f)f.addEventListener('submit',e=>{e.preventDefault();const t=$('#cq').value.trim();if(t)ask(t)})}
 const RED=/pecho|falta de aire|no puedo respirar|me ahogo|desmay|convuls|sangr|paraliz|no puedo mover (la cara|el brazo)|cara torcida|no puedo hablar|me quiero morir|suicid|quemadura grave|accidente|golpe en la cabeza|vomito sangre|vómito sangre/;
-function ask(t){S.complaint=t;S.answers=[];const l=t.toLowerCase();S.red=RED.test(l);S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|bebé/.test(l)?'Pediatría':'Clínica médica';
+function ask(t){S.complaint=t;S.answers=[];const l=kwES(t).toLowerCase();S.red=RED.test(l);S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|bebé/.test(l)?'Pediatría':'Clínica médica';
  if(S.stack[S.stack.length-1]!=='asistente')go('asistente');else{render();setTimeout(()=>{const s=$('#scr');s.scrollTo({top:s.scrollHeight,behavior:'smooth'})},60)}}
 $('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-a],[data-doc],[data-spec],[data-chip],[data-ask],[data-ans],[data-sort],[data-slot],[data-cancel]');if(!t)return;const d=t.dataset;
  if(d.go){if(d.go==='asistente'){S.complaint='';S.answers=[];S.voice=false}go(d.go)}
