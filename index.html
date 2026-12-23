@@ -172,7 +172,7 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 .voz .vctl .ok{width:78px;height:78px;background:#fff;color:var(--teal,#0d6e6b);box-shadow:0 10px 30px #0006}.voz.ready .ok{animation:okp 1.6s ease-out infinite}@keyframes okp{0%{box-shadow:0 10px 30px #0006,0 0 0 0 #ffffff80}100%{box-shadow:0 10px 30px #0006,0 0 0 18px #ffffff00}}
 .voz .vlab{display:flex;gap:28px;font-size:12px;color:#cfe9e1;margin-top:8px}
 .voz .vlab span{width:58px;text-align:center}.voz .vlab span:nth-child(2){width:78px}
-.voz .vfine{font-size:12px;color:#a9c9c0;margin-top:14px;display:flex;gap:6px;align-items:center}
+.voz .vfine{text-align:center;text-wrap:balance;max-width:320px;min-height:34px;justify-content:center;font-size:12px;color:#a9c9c0;margin-top:14px;display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
@@ -249,7 +249,7 @@ const T={
 "Para vos":"For you","¿Te ayudo a elegir?":"Want help choosing?",
 "Navegación principal":"Main navigation","Volver":"Back","Cerrar":"Close","Dictar":"Dictate","Enviar":"Send","Hablar":"Talk","Hablar con el asistente":"Talk to the assistant",
 "Ej.: me duele la rodilla":"E.g.: my knee hurts","Médico, especialidad o síntoma":"Doctor, specialty or symptom",
-"Listo para enviar":"Ready to send","Ginecología y obstetricia":"Obstetrics and gynecology","ginecólogo":"a gynecologist","Te sugiero un ginecólogo":"I suggest a gynecologist","Primer turno disponible en ginecología.":"First available gynecology slot.",
+"Listo para enviar":"Ready to send","No te escuché, así que te muestro un ejemplo.":"I didn't hear you, so here's an example.","Para hablar, permití el micrófono o abrilo en Safari o Chrome.":"To talk, allow the microphone or open it in Safari or Chrome.","Ginecología y obstetricia":"Obstetrics and gynecology","ginecólogo":"a gynecologist","Te sugiero un ginecólogo":"I suggest a gynecologist","Primer turno disponible en ginecología.":"First available gynecology slot.",
 "Después de la consulta":"After the visit","Te cobramos recién al terminar.":"You're only charged when it ends.","Aviso para conectarte":"Reminder to join","Te mandamos el link 5 min antes.":"We'll send the link 5 min before.","Aviso activado.":"Reminder on.","Aviso desactivado.":"Reminder off.",
 "No tenés turnos pendientes":"No upcoming appointments","Buscá un médico y elegí el horario.":"Find a doctor and pick a time.","Sacar un turno":"Book an appointment","Sacar turno para mí":"Book for me",
 "En una emergencia, llamá al 107.":"In an emergency, call 107.","Llamar":"Call","Mostramos médicos cerca de Nueva Córdoba.":"Showing doctors near Nueva Córdoba.","En este prototipo, tu familia ya está cargada.":"In this prototype, your family is already set up.",
@@ -560,10 +560,10 @@ function voz(){if(VZ)return;buzz(8);const ov=document.createElement('div');ov.cl
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const PHR=EN?'I hurt my knee training and it has been sore since Saturday':'Me lesioné la rodilla entrenando y me duele desde el sábado';
  const simulate=()=>{if(VZ.sim)return;const w=PHR.split(' ');let i=0;VZ.sim=setInterval(()=>{if(!VZ||!VZ.on)return;i++;kick(.55+Math.min(.45,w[i-1].length/18));setTxt(w.slice(0,i).join(' '),'');if(i>=w.length){clearInterval(VZ.sim);$('#vs').textContent='Listo para enviar';ov.classList.add('ready')}},270)};
- const demo=()=>{if(!VZ||!VZ.on||VZ.text||VZ.sim||VZ.heard)return;try{VZ.rec&&VZ.rec.abort()}catch(_){}$('#vs').textContent='Modo demo';simulate()};
+ const demo=quiet=>{if(!VZ||!VZ.on||VZ.text||VZ.sim||VZ.heard)return;ov.querySelector('.vfine').innerHTML=`<span>${quiet===true?'No te escuché, así que te muestro un ejemplo.':'Para hablar, permití el micrófono o abrilo en Safari o Chrome.'}</span>`;try{VZ.rec&&VZ.rec.abort()}catch(_){}$('#vs').textContent='Modo demo';simulate()};
  if(SR){try{const r=new SR();r.lang=LANG==='en'?'en-US':'es-AR';r.interimResults=true;r.continuous=!touch;let base='';
-   r.onsoundstart=()=>kick(.5);r.onspeechstart=()=>{if(!VZ)return;kick(.8);clearTimeout(VZ.t);VZ.t=setTimeout(demo,8000)};
-   r.onstart=()=>{if(!VZ)return;clearTimeout(VZ.t);VZ.t=setTimeout(demo,6000)};
+   r.onsoundstart=()=>kick(.5);r.onspeechstart=()=>{if(!VZ)return;kick(.8);clearTimeout(VZ.t);VZ.t=setTimeout(()=>demo(true),8000)};
+   r.onstart=()=>{if(!VZ)return;clearTimeout(VZ.t);VZ.t=setTimeout(()=>demo(true),6000)};
    r.onresult=e=>{if(!VZ||VZ.sim)return;VZ.heard=true;kick(1);let f='',it='';for(let k=0;k<e.results.length;k++){const x=e.results[k],w=x[0].transcript.trim();if(!w)continue;if(x.isFinal)f=w.toLowerCase().startsWith(f.toLowerCase())?w:f+' '+w;else it+=(it?' ':'')+w}
     if(it&&f&&it.toLowerCase().startsWith(f.toLowerCase()))f='';
     setTxt((base+' '+f).trim(),it);ov.classList.remove('ready');$('#vs').textContent='Te escucho';clearTimeout(VZ.q);VZ.q=setTimeout(()=>{if(VZ&&VZ.text){ov.classList.add('ready');$('#vs').textContent='Listo para enviar'}},1600)};
