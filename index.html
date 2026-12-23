@@ -7,13 +7,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turnia">
-<title>Turnia — app web</title>
+<title>Turnia · Médico particular, con turno y precio claro</title>
 <meta name="description" content="Turnia: sacá turno con médicos particulares, con precio final y un asistente que te orienta. Prototipo de Product Design con IA por Franco Cuzari.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Turnia · Médico particular, con turno y precio claro">
 <meta property="og:description" content="Prototipo creado de punta a punta con IA: research, diseño, código y publicación.">
 <meta property="og:url" content="https://francocuzari.github.io/turnia/">
-<meta property="og:image" content="https://francocuzari.github.io/turnia/og.png">
+<meta property="og:image" content="https://francocuzari.github.io/turnia/og-v2.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3'%3E%3Cstop offset='0' stop-color='%23e8fbf5'/%3E%3Cstop offset='.5' stop-color='%230d6e6b'/%3E%3Cstop offset='1' stop-color='%23d9573f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Prototipo funcional de Turnia, una app para sacar turnos con médicos particulares con precio claro. Se puede buscar, conversar con un asistente que hace preguntas de triage, comparar y ordenar por precio, reservar, ver turnos, recetas y la familia. Estilo de app móvil con verde azulado, tipografía serif editorial y un orbe animado.">
@@ -28,9 +29,11 @@ body{margin:0;background:#dfe7e3;color:var(--ink);font:15px/1.45 'Schibsted Grot
 button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-decoration:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s}
 button:active{transform:scale(.97)}
+p,h1,h2,h3,.sub,.fine,.bubble,.banner{text-wrap:pretty}h1,h2{text-wrap:balance}
+svg{flex:none;display:block}
 button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.phone{max-width:430px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 60px #0002;isolation:isolate}
-@media(min-width:600px){body{padding:24px 0;overflow:auto}.phone{height:860px;border-radius:44px}}
+.phone{max-width:430px;width:100%;margin:0 auto;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 60px #0002;isolation:isolate}
+@media(min-width:600px){body{padding:24px 0;overflow:auto;background:radial-gradient(60% 60% at 30% 20%,#e9f1ec,transparent),radial-gradient(50% 50% at 75% 80%,#efe6d6,transparent),#dfe7e3}.phone{height:min(860px,calc(100dvh - 48px));min-height:640px;border-radius:44px;box-shadow:0 0 0 9px #ffffff8c,0 40px 90px -20px #0d3b3540}}
 .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:6px 20px calc(120px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 .screen.fwd{animation:fwd .38s cubic-bezier(.2,.8,.2,1)}.screen.bwd{animation:bwd .38s cubic-bezier(.2,.8,.2,1)}.screen.fade{animation:fadeup .3s ease-out}
@@ -47,8 +50,10 @@ h3{font-size:17px;margin:0;font-weight:600}
 .col{display:flex;flex-direction:column;gap:12px}
 .card{background:#ffffffcc;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid #ffffffe6;border-radius:20px;padding:14px;box-shadow:0 6px 20px #0d3b3512,inset 0 1px 0 #fff}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;min-height:40px}
+.pill{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,border-color .2s}
 .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}.chips.grabbing{cursor:grabbing;scroll-snap-type:none}.chips.grabbing>*{pointer-events:none}
 .chips>*{scroll-snap-align:start;flex:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;background:var(--teal);color:#fff;font-weight:600;font-size:16px}
 .btn.ghost{background:transparent;color:var(--teal)}
@@ -59,12 +64,13 @@ h3{font-size:17px;margin:0;font-weight:600}
 .price{font-weight:700}
 .muted{color:var(--mute)}
 .sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
-.sec a,.link{color:var(--teal);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.sec a,.sec .link,.link{color:var(--teal);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .orb{position:relative;border-radius:50%;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #ffffff40,0 8px 26px #2fb39e40;animation:breathe 4s ease-in-out infinite;flex:none}
 .orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:url(orb.webp) center/cover no-repeat;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{scale:1.06}}
 .search{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:22px;padding:10px;box-shadow:0 10px 30px #0d3b351c;width:100%;text-align:left}
-.mic{width:44px;height:44px;border-radius:50%;background:var(--teal);display:grid;place-items:center;flex:none}
+.mic{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.alert b{text-wrap:balance;display:block}
 .alert{background:var(--coralSoft);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center}
 .banner{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;font-size:14px;width:100%;text-align:left}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;animation:pulse 1.6s infinite}
@@ -72,39 +78,46 @@ h3{font-size:17px;margin:0;font-weight:600}
 .slot{width:164px;flex:none;scroll-snap-align:start;background:var(--panel);border-radius:20px;overflow:hidden;box-shadow:0 6px 20px #0d3b3512;text-align:left}
 .hero{height:250px;margin:-4px 0 16px;border-radius:26px;background:center 25%/cover no-repeat;box-shadow:0 14px 34px #0d3b3526,inset 0 0 0 1px #ffffff80}
 .slot .ph{height:92px;display:grid;place-items:center;font-family:var(--serif);font-size:34px;color:var(--deep);position:relative}
-.slot .bd{position:absolute;left:10px;top:10px;background:#ffffffd9;backdrop-filter:blur(8px);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center}
+.slot .bd{position:absolute;left:10px;top:10px;background:#ffffffe0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:5px 10px 5px 9px;font:600 12px/1.2 'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);display:flex;gap:6px;align-items:center}
+.slot .bd .dot,.banner .dot{animation-name:pulse2}@keyframes pulse2{50%{box-shadow:0 0 0 4px #0d6e6b22}}
 .slot .in{padding:10px 12px 12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .langsw{min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;background:#ffffffb8;border:1px solid #ffffffd0;box-shadow:0 4px 14px #0d3b3512;font-weight:700;font-size:13px;color:var(--deep);letter-spacing:.04em}
 .spec{display:flex;gap:10px;align-items:center;background:#ffffffd6;border-radius:18px;padding:12px;box-shadow:0 6px 20px #0d3b3510;text-align:left}
+.grid2 .spec{gap:9px;padding:11px}.grid2 .spec i{width:36px;height:36px;border-radius:12px}.grid2 .spec b{font-size:clamp(12px,3.5vw,14px);white-space:nowrap;letter-spacing:-.01em}@media(min-width:430px){.grid2 .spec b{font-size:14px}}
 .spec i{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#e3f3ee,#cfe9e1);box-shadow:inset 0 0 0 1px #ffffffb0,0 4px 10px #2fb39e1f;display:grid;place-items:center;font-style:normal;color:#14615a;font-weight:700;flex:none}
 .tabs{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:66px;border-radius:26px;background:linear-gradient(180deg,#ffffffb8,#ffffff8c);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border:1px solid #ffffffd9;box-shadow:0 14px 34px #0d3b352e,inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff66;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:15;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .tabs.hide{transform:translateY(130%);opacity:0;pointer-events:none}
 .tabs .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:var(--soft);box-shadow:inset 0 1px 0 #fff;transform:translateX(calc(var(--i,0)*100%));transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tabs button{position:relative;border-radius:20px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:color .25s,transform .16s}
-.tabs button.on{color:var(--deep)}
+.tabs button.on{color:var(--deep)}:lang(en) .tabs button{font-size:11px;letter-spacing:-.01em}
 .top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-6px;z-index:10;margin:0 -20px 14px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;transition:background-color .25s,box-shadow .25s}
 .scrolled .top{background:#f4f3eecc;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:0 1px 0 #0d3b3514}
-.screen[data-v=perfil]{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-.cta{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;margin:18px -8px 0;padding:8px;border-radius:24px;background:#ffffff9e;-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid #ffffffd9;box-shadow:0 12px 30px #0d3b3526}
+.phone::after{content:"";position:absolute;inset:auto 0 0;height:54px;background:linear-gradient(#f4f3ee00,#f4f3ee 88%);z-index:14;pointer-events:none;opacity:0;transition:opacity .25s}.phone.nav::after{opacity:1}
+.screen[data-v=perfil]{padding-bottom:0}.screen[data-v=bienvenida]{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.stick{position:sticky;bottom:-14px;z-index:5;margin:8px -20px 0;padding:20px 20px 16px;background:linear-gradient(#f4f3ee00,var(--bg) 24%)}
+.cta{position:sticky;bottom:0;z-index:9;margin:18px -20px 0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#fbfaf7eb;-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-top:1px solid #fff;box-shadow:0 -12px 34px #0d3b351f}
 .top b{font-weight:600}
 .doc{display:flex;gap:12px}
-.best{background:var(--teal);border-radius:24px;padding:0 3px 3px}.best>p{color:#fff;margin:0;padding:8px 12px;font-size:13px;font-weight:600}
+.best{background:var(--teal);border-radius:24px;padding:0 3px 3px}.best>p{color:#fff;margin:0;padding:9px 13px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}.best>.card{background:#f1f9f6;border-color:#f1f9f6;border-radius:21px}
 .slots{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .slots button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
-.slots button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slots button{background:#fff;transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.slots button.on{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 6px 16px #0d6e6b40}
 .bubble{max-width:82%;padding:12px 14px;border-radius:18px;background:var(--panel);box-shadow:0 4px 14px #0d3b3510}
 .bubble.me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:6px}
 .opt{display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;font-weight:500}
-.opt.on{border-color:var(--teal);background:var(--soft)}
+.opt:active{border-color:var(--teal);background:var(--soft)}
+.nw{animation:nw .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*55ms)}@keyframes nw{from{opacity:0;transform:translateY(12px)}}
 input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;width:100%}
 .inputbar{display:flex;gap:8px;align-items:center;background:var(--panel);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:0 6px 20px #0d3b3518}
 .sheet{position:absolute;inset:0;background:#18211f59;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .sheet>div{background:#f4f3eef2;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));width:100%;max-height:92%;overflow:auto;animation:up .3s ease-out}
 @keyframes up{from{transform:translateY(40%)}}
+.sheet.out{animation:fadeo .24s ease-in forwards}.sheet.out>div{animation:down .24s cubic-bezier(.4,0,1,1) forwards}@keyframes fadeo{to{opacity:0}}@keyframes down{to{transform:translateY(100%)}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
-.pay{flex:1;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel)}
+.pay{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s;flex:1;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel)}
 .pay.on{border-color:var(--teal);background:var(--soft)}
 .range{position:relative;height:6px;border-radius:3px;background:var(--soft);margin:14px 0 8px}
 .range i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:2.5px solid #fff;box-shadow:0 2px 6px #0003;transform:translateX(-50%)}
@@ -117,7 +130,8 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 .toggle:before{content:'';position:absolute;inset:-10px}
 .toggle.on{background:var(--teal)}.toggle.on:after{left:21px}
 .bars{display:flex;justify-content:space-between;align-items:flex-end;height:60px;margin-top:12px}
-.bars>div{width:34px}
+.bars>div{width:34px}.bars .bar{height:var(--h);border-radius:6px;transform-origin:bottom;animation:bar .6s calc(var(--i)*50ms) cubic-bezier(.2,.8,.2,1) both}@keyframes bar{from{transform:scaleY(0)}}
+.toast.out{animation:tout .22s ease-in forwards}@keyframes tout{to{opacity:0;transform:translateY(14px)}}
 .toast .undo{background:none;border:0;color:#7fe0c4;font-weight:700;font-size:15px;padding:4px 6px;cursor:pointer}
 .toast{display:flex;align-items:center;gap:10px;position:absolute;left:20px;right:20px;bottom:calc(96px + env(safe-area-inset-bottom));background:#18211fe6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:16px;padding:14px;z-index:30;animation:up .3s}
 .urg{background:var(--coralSoft);border:1.5px solid #f3b6a8;border-radius:20px;padding:14px;animation:fadeup .3s}
@@ -125,32 +139,40 @@ input[type=text]{font:inherit;font-size:16px;border:0;outline:0;background:none;
 .fine{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
 .date{background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;flex:none}
 .date b{display:block;font-size:26px;line-height:1}.date span{font-size:12px;color:var(--teal);font-weight:700}
-.stars{color:#a86b12;letter-spacing:1px}
+.stars{display:block;width:84px;height:16px;background:linear-gradient(90deg,#c07c14 calc(var(--r)*20%),#e6dcc6 0);-webkit-mask:var(--st) 0 0/16.8px 16px;mask:var(--st) 0 0/16.8px 16px;--st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 15l-5.2 2.7 1-5.8L1.5 7.8l5.9-.9z'/%3E%3C/svg%3E")}
+.okc{width:96px;height:96px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;position:relative;animation:okpop .55s cubic-bezier(.3,1.5,.5,1) both}
+.okc path{stroke-dasharray:42;animation:okdraw .4s .26s cubic-bezier(.6,0,.3,1) both}
+.okc::before,.okc::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);opacity:0;animation:okring .9s .3s ease-out both}.okc::after{animation-delay:.45s}
+@keyframes okpop{from{transform:scale(.4);opacity:0}}@keyframes okdraw{from{stroke-dashoffset:42}}@keyframes okring{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.65)}}
+.none{display:flex;gap:14px;align-items:center;width:100%;text-align:left}.none i{width:48px;height:48px;border-radius:16px;background:var(--soft);color:var(--teal);display:grid;place-items:center;flex:none;font-style:normal}
+.fm{text-align:center;border-radius:20px}.fm .av{margin:0 auto;width:56px;height:56px;transition:box-shadow .25s}.fm.on .av{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--teal)}.fm span{display:block;font-size:12px;margin-top:8px}.fm.on span{font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .voz{position:absolute;inset:0;z-index:40;background:radial-gradient(120% 80% at 50% 30%,#1d6b5e 0,#0c3d34 55%,#072820 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));animation:fade .3s}
 .voz .vtop{width:100%;display:flex;align-items:center;justify-content:space-between}
-.voz .vx{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:20px}
+.voz.out,.sheet.out{pointer-events:none}.voz.out{animation:fadeo .26s ease-in forwards}.voz.out .vorb{transition:transform .26s ease-in;transform:scale(.5)!important}
+.voz .vx{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;display:grid;place-items:center}
 .voz .vorbwrap{position:relative;margin:42px 0 26px;width:210px;height:210px;display:grid;place-items:center}
 .voz .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #9fdcc955;animation:ring 2.4s ease-out infinite}
 .voz .ring:nth-child(2){animation-delay:.8s}.voz .ring:nth-child(3){animation-delay:1.6s}
 @keyframes ring{from{transform:scale(.75);opacity:1}to{transform:scale(1.35);opacity:0}}
 .voz.off .ring{animation:none;opacity:0}
-.voz .vorb{width:170px;height:170px;transition:transform .12s}
+.voz .vorb{width:170px;height:170px;will-change:transform}
 .voz .vst{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fdcc9;display:flex;gap:8px;align-items:center}
 .voz .vst i{width:8px;height:8px;border-radius:50%;background:#ff7a5c;animation:blink 1s infinite}
-.voz.off .vst i{animation:none;background:#9fdcc9}
+.voz.off .vst i,.voz.ready .vst i{animation:none;background:#9fdcc9}
+@media(max-height:700px){.voz .vorbwrap{margin:14px 0 12px;width:150px;height:150px}.voz .vorb{width:122px;height:122px}.voz .vtxt{font-size:24px;min-height:84px;margin-top:10px}.voz .bars{height:36px;margin-top:8px}.voz .vctl .ok{width:68px;height:68px}.voz .vctl button{width:52px;height:52px}.voz .vfine{margin-top:10px}}
 @keyframes blink{50%{opacity:.25}}
 .voz .vtxt{font-family:var(--serif);font-size:27px;line-height:1.2;text-align:center;margin:16px 0 0;min-height:100px;max-width:330px}
-.voz .vtxt em{color:#9fdcc9;font-style:italic}
+.voz .vtxt em{color:#9fdcc9;font-style:italic}.voz .vtxt .w{display:inline-block;animation:word .38s cubic-bezier(.2,.8,.2,1) both}@keyframes word{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
 .voz .bars{display:flex;gap:4px;align-items:center;height:44px;margin:14px 0 auto}
-.voz .bars b{width:4px;border-radius:4px;background:#bfeadd;height:8px;transition:height .1s}
+.voz .bars b{width:4px;height:44px;border-radius:4px;background:#bfeadd;transform:scaleY(.12);will-change:transform}
 .voz .vctl{display:flex;gap:28px;align-items:center}
 .voz .vctl button{border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff1f;width:58px;height:58px;font-size:13px}
-.voz .vctl .ok{width:78px;height:78px;background:#fff;color:var(--teal,#0d6e6b);font-size:30px;box-shadow:0 10px 30px #0006}
+.voz .vctl .ok{width:78px;height:78px;background:#fff;color:var(--teal,#0d6e6b);box-shadow:0 10px 30px #0006}.voz.ready .ok{animation:okp 1.6s ease-out infinite}@keyframes okp{0%{box-shadow:0 10px 30px #0006,0 0 0 0 #ffffff80}100%{box-shadow:0 10px 30px #0006,0 0 0 18px #ffffff00}}
 .voz .vlab{display:flex;gap:28px;font-size:12px;color:#cfe9e1;margin-top:8px}
 .voz .vlab span{width:58px;text-align:center}.voz .vlab span:nth-child(2){width:78px}
-.voz .vfine{font-size:11px;color:#9fbfb6;margin-top:14px}
+.voz .vfine{font-size:12px;color:#a9c9c0;margin-top:14px;display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
@@ -167,16 +189,15 @@ const T={
 "Para cuando la prepaga ya no entra en el sueldo: pagás solo la consulta que usás y sabés cuánto sale antes de ir.":"For when health insurance no longer fits your paycheck: pay only for the visit you use, and know the price before you go.",
 "Turnos hoy y esta semana, cerca tuyo":"Appointments today and this week, near you","Precio final, sin cuota mensual":"Final price, no monthly fee","Matrícula verificada y recomendados por tus contactos":"Verified licenses, recommended by your contacts",
 "Prototipo educativo con datos de ejemplo.":"Educational prototype with sample data.","Prototipo educativo · datos de ejemplo":"Educational prototype · sample data",
-"Buenas noches,":"Good evening,","Tomás.":"Tomás.","Nueva Córdoba":"Nueva Córdoba",
-"¿No es urgente? Hay teleconsultas ahora desde $18.000 y 18 turnos libres mañana.":"Not urgent? Telehealth visits now from $18,000 and 18 open slots tomorrow.",
+"Buenos días,":"Good morning,","Buenas tardes,":"Good afternoon,","Buenas noches,":"Good evening,","Tomás.":"Tomás.","Nueva Córdoba":"Nueva Córdoba",
 "Contame qué te pasa":"Tell me what's going on","Contame qué te pasa…":"Tell me what's going on…","o buscá un médico, especialidad o estudio":"or search for a doctor, specialty or test",
 "Me duele la rodilla":"My knee hurts","Renovar una receta":"Renew a prescription","Turno para mamá":"Appointment for mom","Me salió algo en la piel":"Something showed up on my skin","Tengo fiebre y dolor de garganta":"I have a fever and a sore throat",
 "La receta de mamá vence en 3 días":"Mom's prescription expires in 3 days","La receta de Graciela vence en 3 días":"Graciela's prescription expires in 3 days","Enalapril 10 mg · renovala por teleconsulta":"Enalapril 10 mg · renew it via telehealth","renovala por teleconsulta":"renew it via telehealth","Renovar":"Renew",
 "Próximos turnos":"Upcoming appointments","Ver todos":"See all","Para Graciela (mamá)":"For Graciela (mom)","Graciela (mamá)":"Graciela (mom)",
 "Ahora y mañana, cerca tuyo":"Now and tomorrow, near you","Ahora y mañana":"Now and tomorrow","Especialidades":"Specialties","Precio desde":"Starting at",
 "Inicio":"Home","Turnos":"Appointments","Recetas":"Prescriptions","Familia":"Family","Buscar":"Search","Opciones":"Options","Asistente Turnia":"Turnia Assistant",
-"Clínica médica":"General medicine","Teleconsulta":"Telehealth","Pediatría":"Pediatrics","Dermatología":"Dermatology","Ginecología":"Gynecology","Traumatología":"Orthopedics","Otorrinolaringología":"ENT","Mastología":"Breast care",
-"Clínica médica por video":"General medicine by video","Clínico general":"General practitioner","Traumatología deportiva":"Sports orthopedics","Traumatología general":"General orthopedics","Rayos X en el lugar":"On-site X-rays","Otorrino":"ENT","Pediatra":"Pediatrician","Dermatología clínica":"Clinical dermatology",
+"Clínica médica":"Primary care","Teleconsulta":"Telehealth","Pediatría":"Pediatrics","Dermatología":"Dermatology","Ginecología":"Gynecology","Traumatología":"Orthopedics","Otorrinolaringología":"ENT","Mastología":"Breast care",
+"Clínica médica por video":"Primary care by video","Clínico general":"General practitioner","Traumatología deportiva":"Sports orthopedics","Traumatología general":"General orthopedics","Rayos X en el lugar":"On-site X-rays","Otorrino":"ENT","Pediatra":"Pediatrician","Dermatología clínica":"Clinical dermatology",
 "Ahora":"Now","Mañana":"Tomorrow","Hoy":"Today","en 15 min":"in 15 min","Online":"Online",
 "Matrícula verificada":"Verified license","Habilitación verificada":"Verified facility","Sin sanciones":"No sanctions",
 "No hace falta ir a la guardia.":"No need to go to the ER.","¿No es una emergencia?":"Not an emergency?",
@@ -185,7 +206,7 @@ const T={
 "Mejor coincidencia para vos":"Best match for you","No guardamos el audio, solo el texto.":"We don't store audio, only the text.","Ver mapa":"See map","Ver lista":"See list",
 "la consulta":"per visit","de experiencia":"of experience","espera promedio":"average wait",
 "Precio dentro del rango habitual en Córdoba":"Price within the usual range in Córdoba","POR QUÉ TE LO SUGIERO":"WHY I SUGGEST THIS",
-"\"Me explicó todo y no me hizo esperar. El precio fue el que decía la app.\"":"\"She explained everything and didn't keep me waiting. The price was exactly what the app said.\"",
+"“Me explicó todo y no me hizo esperar. El precio fue el que decía la app.”":"“They explained everything and didn't keep me waiting. The price was exactly what the app said.”",
 "Solo opina quien se atendió con un turno de Turnia.":"Only people who booked through Turnia can leave a review.",
 "Elegí un horario":"Pick a time","¿Para quién es el turno?":"Who is the appointment for?","Para mí":"For me","Otra":"Someone else","¿Cómo querés pagar?":"How do you want to pay?",
 "En el consultorio":"At the office","Pagás al terminar la consulta.":"Pay when the visit ends.","Ahora, garantizado":"Now, guaranteed","Si te atienden 30 min tarde, te devolvemos el 20%.":"If you're seen 30 min late, we refund 20%.",
@@ -199,10 +220,10 @@ const T={
 "1 caja × 30 comprimidos · tratamiento crónico":"1 box × 30 tablets · long-term treatment","Renovada en 14 minutos":"Renewed in 14 minutes",
 "Mamá · sin prepaga desde marzo de 2025":"Mom · no health insurance since March 2025","Agregar":"Add","Vos":"You",
 "Recordatorio por WhatsApp":"WhatsApp reminder","Le llega un día antes, sin bajar la app":"She gets it a day before, no app needed","Turno sacado por Tomás":"Booked by Tomás",
-"Gasto en salud este año":"Health spending this year","3 consultas y 1 teleconsulta · sin cuota mensual":"3 visits and 1 telehealth · no monthly fee","Sacar turno para Graciela":"Book for Graciela","Control anual":"Annual checkup",
+"Gasto en salud":"Health spending","Últimos 6 meses":"Last 6 months","3 consultas y 1 teleconsulta":"3 visits and 1 telehealth","sin cuota mensual":"no monthly fee","3 consultas y 1 teleconsulta · sin cuota mensual":"3 visits and 1 telehealth · no monthly fee","Sacar turno para Graciela":"Book for Graciela","Control anual":"Annual checkup",
 "Hola, Tomás. Contame qué te pasa y te digo a quién ver, cuándo y cuánto sale.":"Hi, Tomás. Tell me what's going on and I'll tell you who to see, when, and how much it costs.",
 "¿Desde cuándo te pasa?":"How long has this been happening?","¿Cómo empezó?":"How did it start?","¿Tenés alguno de estos síntomas?":"Do you have any of these symptoms?","Última pregunta:":"Last question:",
-"Hace unos días":"A few days ago","Hace más de un mes":"More than a month ago","Por un golpe o un esfuerzo":"From a hit or strain","Sin motivo claro":"No clear reason",
+"¿Desde cuándo le pasa?":"How long has this been happening?","¿Tiene fiebre?":"Is there a fever?","¿Tenés fiebre?":"Do you have a fever?","Sí, más de 38°":"Yes, over 100.4 °F","¿Cuánta fiebre tiene?":"How high is the fever?","¿Cuánta fiebre tenés?":"How high is your fever?","Más de 38°":"Over 100.4 °F","Menos de 38°":"Under 100.4 °F","No me la tomé":"Not measured yet","Sí, pero baja":"Yes, but mild","¿Tiene alguno de estos síntomas?":"Is there any of these symptoms?","Le cuesta respirar o tragar":"Trouble breathing or swallowing","Me cuesta respirar o tragar":"Trouble breathing or swallowing","Está muy decaído":"Unusually drowsy","Me siento muy confundido":"I feel very confused","Tiene manchas en la piel":"Spots on the skin","Tengo manchas en la piel":"Spots on my skin","¿Cambió en los últimos días?":"Has it changed in the last few days?","Creció o cambió de color":"It grew or changed color","Está igual":"It looks the same","No sé":"I don't know","Se extiende rápido":"It's spreading fast","Tengo fiebre":"I have a fever","Sangra o supura":"It's bleeding or oozing","Hace unos días":"A few days ago","Hace más de un mes":"More than a month ago","Por un golpe o un esfuerzo":"From a hit or strain","Sin motivo claro":"No clear reason",
 "No puedo apoyar o mover":"I can't put weight on it or move it","Hinchazón fuerte o deformación":"Severe swelling or deformity","Fiebre o calor intenso en la zona":"Fever or intense heat in the area","Ninguno de estos":"None of these",
 "Listo, ya tengo especialistas para vos.":"Done, I have specialists for you.","Ver especialistas":"See specialists","Volver a empezar":"Start over",
 "Por lo que contás, te conviene ver a un":"Based on what you told me, you should see",". No es un diagnóstico.":". This isn't a diagnosis.",
@@ -213,14 +234,13 @@ const T={
 "Por lo que contás, no esperes un turno: llamá al 107 o andá a la guardia más cercana ahora.":"Based on what you told me, don't wait for an appointment: call 107 or go to the nearest ER now.",
 "Llamar al 107":"Call 107","No es eso, volver a empezar":"That's not it, start over","Turnia no reemplaza una consulta de emergencia.":"Turnia doesn't replace emergency care.",
 "No reemplaza a una guardia: en una emergencia llamá al 107.":"It doesn't replace an ER: in an emergency, call 107.",
-"No encontramos nada. Probá con una especialidad o contale al asistente qué te pasa.":"Nothing found. Try a specialty or tell the assistant what's going on.",
+"Probá con una especialidad o contale al asistente qué te pasa.":"Try a specialty or tell the assistant what's going on.","Contarle al asistente":"Tell the assistant",
 "Todavía no hay profesionales de esta especialidad en tu zona.":"There are no doctors for this specialty in your area yet.",
 "Modo voz":"Voice mode","Hablá como en una llamada":"Talk like you're on a call","Te escucho":"I'm listening","En pausa":"Paused","Modo demo":"Demo mode","Pausar":"Pause","Listo":"Done","Escribir":"Type",
-"Me lesioné la rodilla entrenando, desde el sábado me duele al bajar escaleras":"I hurt my knee training; since Saturday it hurts going down stairs",
 "No guardamos el audio, solo el texto.":"We don't store audio, only the text.","Deshacer":"Undo",
 "Turno reservado.":"Appointment booked.","Reserva deshecha.":"Booking undone.","Turno cancelado.":"Appointment canceled.","Elegí un horario primero.":"Pick a time first.",
 "Check-in automático activado.":"Automatic check-in on.","Check-in automático desactivado.":"Automatic check-in off.","Turno agregado a tu calendario (simulado).":"Added to your calendar (simulated).",
-"Receta renovada hasta el 10 de marzo.":"Prescription renewed until March 10.","Código copiado.":"Code copied.",
+"Código copiado.":"Code copied.",
 "Atiende lesiones deportivas de rodilla, tiene turno mañana y está a 2,1 km.":"Treats sports knee injuries, has a slot tomorrow and is 2.1 km away.",
 "Podés hacerte la placa en el mismo lugar.":"You can get the X-ray at the same place.","Es la opción de menor precio.":"It's the lowest-priced option.",
 "Es el clínico más cercano con turno mañana temprano.":"The nearest GP with an early slot tomorrow.","Te atiende ahora desde tu casa y emite receta electrónica.":"Sees you now from home and issues e-prescriptions.",
@@ -228,14 +248,19 @@ const T={
 "Desde tu casa":"From home","Centro":"Downtown","Consultorios Nueva Córdoba":"Nueva Córdoba Offices","paga en el consultorio":"pays at the office",
 "Para vos":"For you","¿Te ayudo a elegir?":"Want help choosing?",
 "Navegación principal":"Main navigation","Volver":"Back","Cerrar":"Close","Dictar":"Dictate","Enviar":"Send","Hablar":"Talk","Hablar con el asistente":"Talk to the assistant",
-"Ej.: me duele la rodilla":"E.g.: my knee hurts","Médico, especialidad o qué te pasa":"Doctor, specialty or what's going on",
-"Jul":"Jul","Ago":"Aug","Sep":"Sep","Oct":"Oct","Nov":"Nov","Dic":"Dec","DIC":"DEC","MAR":"TUE","VIE":"FRI","LUN":"MON","Lun 14":"Mon 14","Mar 15":"Tue 15"
+"Ej.: me duele la rodilla":"E.g.: my knee hurts","Médico, especialidad o síntoma":"Doctor, specialty or symptom",
+"Listo para enviar":"Ready to send","Ginecología y obstetricia":"Obstetrics and gynecology","ginecólogo":"a gynecologist","Te sugiero un ginecólogo":"I suggest a gynecologist","Primer turno disponible en ginecología.":"First available gynecology slot.",
+"Después de la consulta":"After the visit","Te cobramos recién al terminar.":"You're only charged when it ends.","Aviso para conectarte":"Reminder to join","Te mandamos el link 5 min antes.":"We'll send the link 5 min before.","Aviso activado.":"Reminder on.","Aviso desactivado.":"Reminder off.",
+"No tenés turnos pendientes":"No upcoming appointments","Buscá un médico y elegí el horario.":"Find a doctor and pick a time.","Sacar un turno":"Book an appointment","Sacar turno para mí":"Book for me",
+"En una emergencia, llamá al 107.":"In an emergency, call 107.","Llamar":"Call","Mostramos médicos cerca de Nueva Córdoba.":"Showing doctors near Nueva Córdoba.","En este prototipo, tu familia ya está cargada.":"In this prototype, your family is already set up.",
+"Teleconsulta con la Dra. Sofía Paz":"Telehealth with Dra. Sofía Paz","Emergencias, 107":"Emergencies, 107","Tu perfil":"Your profile","Cambiar zona":"Change area","Reanudar":"Resume"
 };
 const R=[
 [/^desde \$([\d.]+)$/,(m,a)=>'from $'+a],
-[/^(\d+) opciones$/,(m,a)=>a+(a==='1'?' option':' options')],[/^(\d+) resultados$/,(m,a)=>a+(a==='1'?' result':' results')],
+[/^(\d+) (?:opciones|opción)$/,(m,a)=>a+(a==='1'?' option':' options')],[/^(\d+) resultados?$/,(m,a)=>a+(a==='1'?' result':' results')],
 [/^(\d+) profesionales te atienden$/,(m,a)=>a+' doctors can see you'],
 [/^(\d+) opiniones de pacientes verificados$/,(m,a)=>a+' verified patient reviews'],
+[/^Sin resultados para “(.+)”$/,(m,a)=>'No results for “'+a+'”'],
 [/^(\d+) años$/,(m,a)=>a+' years'],
 [/^(\d+) contactos? tuyos? (?:la|lo) recomiendan?$/,(m,a)=>a==='1'?'1 of your contacts recommends':a+' of your contacts recommend'],
 [/^Pregunta (\d) de (\d)$/,(m,a,b)=>'Question '+a+' of '+b],
@@ -277,7 +302,7 @@ function trEl(el){
 }
 let busy=false;
 const mo=new MutationObserver(ms=>{if(L!=='en'||busy)return;busy=true;try{ms.forEach(m=>{if(m.type==='characterData'){const pt=m.target.parentNode;if(!(pt&&/^(SCRIPT|STYLE)$/.test(pt.tagName)))trText(m.target)}else m.addedNodes.forEach(trEl)})}finally{busy=false}});
-function apply(){document.documentElement.lang=L;if(L==='en'){busy=true;trEl(document.body);busy=false}}
+function apply(){document.documentElement.lang=L;if(L==='en')document.title='Turnia · Private doctors with a clear price';if(L==='en'){busy=true;trEl(document.body);busy=false}}
 const start=()=>{if(window.__trOn)return;window.__trOn=1;mo.observe(document.body,{subtree:true,childList:true,characterData:true});apply()};
 window.setLang=l=>{try{localStorage.setItem(KEY,l)}catch(_){};const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u.toString())};
 // English input → Spanish keywords so search and the assistant understand both
@@ -291,37 +316,77 @@ document.addEventListener('DOMContentLoaded',start);if(document.readyState!=='lo
 {
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toLocaleString('es-AR');
+// Fechas vivas: todo se calcula desde hoy y sale en el idioma elegido
+const EN=LANG==='en',NOW=new Date();
+const plus=n=>{const d=new Date(NOW);d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const DOW=EN?['SUN','MON','TUE','WED','THU','FRI','SAT']:['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+const MES=EN?['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']:['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const MESL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const cap=t=>t[0].toUpperCase()+t.slice(1).toLowerCase();
+const nextDow=(w,min)=>{let i=min;while(plus(i).getDay()!==w)i++;return i};
+const dShort=d=>cap(DOW[d.getDay()])+' '+d.getDate();
+const dMid=d=>EN?`${cap(DOW[d.getDay()])}, ${cap(MES[d.getMonth()])} ${d.getDate()}`:`${dShort(d)} ${MES[d.getMonth()].toLowerCase()}`;
+const dFull=d=>EN?`${cap(MES[d.getMonth()])} ${d.getDate()}, ${d.getFullYear()}`:`${d.getDate()} ${MES[d.getMonth()].toLowerCase()} ${d.getFullYear()}`;
+const dLong=d=>EN?`${MESL[d.getMonth()]} ${d.getDate()}`:`${d.getDate()} de ${MESL[d.getMonth()]}`;
+const hm=d=>d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+const soonAt=(min,step)=>hm(new Date(Math.ceil((+NOW+min*6e4)/(step*6e4))*step*6e4));
+const daysTo=t=>Math.round((new Date(t).setHours(12,0,0,0)-plus(0))/864e5);
+const RIOS=nextDow(1,4),FERR=nextDow(2,5);
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const ini=n=>n.replace(/^(Dra?\.|Centro|Ortopedia)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('');
 const tones=['#dcefe9','#f6e3c6','#e3e6f6','#f3dcd6','#e2efd8'];
 const D=[
  {id:'mendez',n:'Dra. Laura Méndez',s:'Traumatología',sub:'Traumatología deportiva',p:45000,km:2.1,r:4.8,rv:126,when:'Mañana',slots:['10:30','12:00','16:30'],soon:1,mp:'M.P. 31.452',yrs:14,wait:15,friends:2,why:'Atiende lesiones deportivas de rodilla, tiene turno mañana y está a 2,1 km.',sede:'Sede Nueva Córdoba'},
  {id:'orto',n:'Ortopedia Centro',s:'Traumatología',sub:'Rayos X en el lugar',p:42000,km:3.5,r:4.6,rv:88,when:'Mañana',slots:['12:00','15:00','17:30'],soon:2,mp:'Habilitación verificada',yrs:22,wait:25,friends:0,why:'Podés hacerte la placa en el mismo lugar.',sede:'Centro'},
- {id:'rios',n:'Dr. Martín Ríos',s:'Traumatología',sub:'Traumatología general',p:38000,km:4.8,r:4.5,rv:61,when:'Lun 14',slots:['9:30','11:00','18:00'],soon:4,mp:'M.P. 27.903',yrs:9,wait:20,friends:0,why:'Es la opción de menor precio.',sede:'Alta Córdoba'},
+ {id:'rios',n:'Dr. Martín Ríos',s:'Traumatología',sub:'Traumatología general',p:38000,km:4.8,r:4.5,rv:61,when:dShort(plus(RIOS)),in:RIOS,slots:['9:30','11:00','18:00'],soon:4,mp:'M.P. 27.903',yrs:9,wait:20,friends:0,why:'Es la opción de menor precio.',sede:'Alta Córdoba'},
  {id:'aguirre',n:'Dr. Martín Aguirre',s:'Clínica médica',sub:'Clínico general',p:30000,km:1.2,r:4.7,rv:203,when:'Mañana',slots:['8:30','9:15','11:00'],soon:1,mp:'M.P. 20.117',yrs:25,wait:10,friends:1,why:'Es el clínico más cercano con turno mañana temprano.',sede:'Nueva Córdoba'},
- {id:'paz',n:'Dra. Sofía Paz',s:'Teleconsulta',sub:'Clínica médica por video',p:18000,km:0,r:4.9,rv:310,when:'Ahora',slots:['en 15 min','21:45','22:15'],soon:0,mp:'M.P. 28.115',yrs:8,wait:5,friends:0,why:'Te atiende ahora desde tu casa y emite receta electrónica.',sede:'Desde tu casa'},
+ {id:'paz',n:'Dra. Sofía Paz',s:'Teleconsulta',sub:'Clínica médica por video',p:18000,km:0,r:4.9,rv:310,when:'Ahora',in:0,tele:1,slots:['en 15 min',soonAt(45,15),soonAt(75,15)],soon:0,mp:'M.P. 28.115',yrs:8,wait:5,friends:0,why:'Te atiende ahora desde tu casa y emite receta electrónica.',sede:'Desde tu casa'},
  {id:'alberdi',n:'Centro Alberdi',s:'Otorrinolaringología',sub:'Otorrino',p:38000,km:2.8,r:4.4,rv:47,when:'Mañana',slots:['9:00','10:00'],soon:1,mp:'Habilitación verificada',yrs:12,wait:30,friends:0,why:'Tiene turno mañana a primera hora.',sede:'Alberdi'},
  {id:'gomez',n:'Dra. Lucía Gómez',s:'Pediatría',sub:'Pediatra',p:32000,km:3.1,r:4.9,rv:154,when:'Mañana',slots:['10:00','12:30'],soon:1,mp:'M.P. 30.221',yrs:11,wait:15,friends:1,why:'Muy recomendada por familias de tu zona.',sede:'General Paz'},
  {id:'ledesma',n:'Dra. Ana Ledesma',s:'Dermatología',sub:'Dermatología clínica',p:40000,km:3.6,r:4.6,rv:92,when:'Mañana',slots:['15:00','16:30'],soon:1,mp:'M.P. 29.880',yrs:10,wait:20,friends:0,why:'Primer turno disponible en dermatología.',sede:'Cerro de las Rosas'},
- {id:'ferreyra',n:'Dr. Ferreyra',s:'Mastología',sub:'Mastología',p:50000,km:12,r:4.8,rv:77,when:'Mar 15',slots:['9:00'],soon:5,mp:'M.P. 19.554',yrs:30,wait:15,friends:3,why:'Ya atiende a Graciela.',sede:'Consultorios Nueva Córdoba'}
+ {id:'sosa',n:'Dra. Julia Sosa',s:'Ginecología',sub:'Ginecología y obstetricia',p:35000,km:2.4,r:4.8,rv:131,when:'Mañana',slots:['9:30','11:30','17:00'],soon:1,mp:'M.P. 26.740',yrs:16,wait:15,friends:0,why:'Primer turno disponible en ginecología.',sede:'Nueva Córdoba'},
+ {id:'ferreyra',n:'Dr. Ferreyra',s:'Mastología',sub:'Mastología',p:50000,km:12,r:4.8,rv:77,when:dShort(plus(FERR)),in:FERR,slots:['9:00'],soon:5,mp:'M.P. 19.554',yrs:30,wait:15,friends:3,why:'Ya atiende a Graciela.',sede:'Consultorios Nueva Córdoba'}
 ];
-D.forEach((d,i)=>d.tone=tones[i%tones.length]);
+D.forEach((d,i)=>{d.tone=tones[i%tones.length];if(d.in===undefined)d.in=1});
+const FREE=D.filter(d=>d.in===1).reduce((a,d)=>a+d.slots.length,0),TELE=Math.min(...D.filter(d=>d.tele).map(d=>d.p));
+const NOWS='en 15 min',slotTime=t=>t===NOWS?soonAt(15,5):t;
+const dr=d=>EN?d.n:/^Dra\./.test(d.n)?'la '+d.n:/^Dr\./.test(d.n)?'el '+d.n:d.n;
+const whenTxt=(d,t)=>d.in===0?(t===NOWS?(EN?'Now, in 15 min':'Ahora, en 15 min'):(EN?'Today, ':'Hoy, ')+t):`${d.in===1?(EN?'Tomorrow':'Mañana'):d.when}, ${t}`;
+const bookTxt=(d,t)=>EN?`Book ${d.in===0?(t===NOWS?'now':'today'):d.in===1?'tomorrow':d.when} · ${t===NOWS?'in 15 min':t}`:`Reservar ${d.in===0?(t===NOWS?'ahora':'hoy'):d.in===1?'mañana':'el '+d.when.toLowerCase()} · ${t}`;
 const IMG={mendez:'mendez',rios:'rios',aguirre:'aguirre',paz:'paz',orto:'clinic',alberdi:'clinic2'};D.forEach(d=>{if(IMG[d.id])d.img='img/'+IMG[d.id]+'.webp'});
-const PRO={'Traumatología':'un <b>traumatólogo</b>','Clínica médica':'un <b>médico clínico</b>','Dermatología':'un <b>dermatólogo</b>','Otorrinolaringología':'un <b>otorrino</b>','Pediatría':'un <b>pediatra</b>','Teleconsulta':'un <b>médico por teleconsulta</b>'};
+const PRO={'Traumatología':'un <b>traumatólogo</b>','Clínica médica':'un <b>médico clínico</b>','Dermatología':'un <b>dermatólogo</b>','Otorrinolaringología':'un <b>otorrino</b>','Pediatría':'un <b>pediatra</b>','Ginecología':'un <b>ginecólogo</b>','Teleconsulta':'un <b>médico por teleconsulta</b>'};
 const recs=d=>`${d.friends} ${d.friends>1?'contactos tuyos':'contacto tuyo'} ${d.friends>1?'':''}${/^Dr\. /.test(d.n)?'lo':'la'} recomienda${d.friends>1?'n':''}`;
 const SPI={"Clínica médica": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "Teleconsulta": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />", "Pediatría": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "Dermatología": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <path d=\"M9 9h.01\" /> <path d=\"M15 9h.01\" />", "Ginecología": "<path d=\"M12 15v7\" /> <path d=\"M9 19h6\" /> <circle cx=\"12\" cy=\"9\" r=\"6\" />", "Traumatología": "<path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\" />", "Otorrinolaringología": "<path d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\" /> <path d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\" />", "Mastología": "<path d=\"M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22\" /> <path d=\"m12 18 2.57-3.5\" /> <path d=\"M6.243 9.016a7 7 0 0 1 11.507-.009\" /> <path d=\"M9.35 14.53 12 11.22\" /> <path d=\"M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z\" />"};
 const spIc=s=>SPI[s]?`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SPI[s]}</svg>`:s[0];
-const SPECS=[['Clínica médica',25000],['Teleconsulta',18000],['Pediatría',28000],['Dermatología',35000],['Ginecología',35000],['Traumatología',35000]];
-const S={stack:['bienvenida'],tab:'inicio',spec:'Traumatología',sort:'pronto',doc:'mendez',slot:null,forWho:'Para mí',pay:'consultorio',query:'',answers:[],complaint:'',reminder:true,checkin:true,
- appts:[{doc:'ferreyra',who:'Graciela (mamá)',day:'MAR',num:'15',mon:'DIC',time:'9:00'}],renewed:false};
+// el "precio desde" sale de los profesionales, así nunca promete menos de lo que hay
+const SPECS=['Clínica médica','Teleconsulta','Pediatría','Dermatología','Ginecología','Traumatología'].map(s=>[s,Math.min(...D.filter(d=>d.s===s).map(d=>d.p))]);
+const S={stack:['bienvenida'],tab:'inicio',spec:'Traumatología',sort:'pronto',doc:'mendez',slot:null,forWho:'Para mí',pay:'consultorio',query:'',answers:[],known:[],complaint:'',reminder:true,checkin:true,fam:'G',last:null,
+ appts:[{doc:'ferreyra',who:'Graciela (mamá)',at:+plus(FERR),time:'9:00'}],renewed:false};
+const mins=t=>{const [h,m]=t.split(':');return h*60+ +m};
+const sorted=()=>[...S.appts].sort((a,b)=>daysTo(a.at)-daysTo(b.at)||mins(a.time)-mins(b.time));
+const dateBox=a=>{const d=new Date(a.at);return `<div class="date"><span>${daysTo(a.at)===0?(EN?'TODAY':'HOY'):DOW[d.getDay()]}</span><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div>`};
+const who=a=>a.who==='Para mí'?'Para vos':a.who==='Otra'?'':'Para '+a.who;
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(_){}};
+const clearToast=()=>document.querySelectorAll('.toast').forEach(n=>n.remove());
 const snap=()=>JSON.parse(JSON.stringify({stack:S.stack,tab:S.tab}));
-const go=v=>{S.dir='fwd';S.stack.push(v);try{history.pushState(snap(),'')}catch(_){}render()};
+const go=v=>{clearToast();S.dir='fwd';S.stack.push(v);try{history.pushState(snap(),'')}catch(_){}render()};
 const back=()=>{if(S.stack.length>1){try{history.back();return}catch(_){S.stack.pop();render()}}};
-const tab=t=>{if(S.stack.length===1&&S.stack[0]===t){const sc=$('#scr');sc&&sc.scrollTo({top:0,behavior:'smooth'});return}S.dir='fade';S.tab=t;S.stack=[t];try{history.pushState(snap(),'')}catch(_){}render()};
+const tab=t=>{if(S.stack.length===1&&S.stack[0]===t){const sc=$('#scr');sc&&sc.scrollTo({top:0,behavior:'smooth'});return}clearToast();S.dir='fade';S.tab=t;S.stack=[t];try{history.pushState(snap(),'')}catch(_){}render()};
 window.addEventListener('popstate',e=>{if(typeof closeVoz==='function')closeVoz();document.querySelectorAll('.sheet-bg,.sheet,.toast').forEach(n=>n.remove());const st=e.state;S.dir=st&&st.stack&&st.stack.length<S.stack.length?'bwd':'fade';if(st&&st.stack){S.stack=st.stack;S.tab=st.tab}else{S.stack=[S.stack[0]||'bienvenida']}render()});
-const toast=(m,undo)=>{document.querySelectorAll('.toast').forEach(n=>n.remove());const t=document.createElement('div');t.className='toast';t.innerHTML='<span style="flex:1"></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Deshacer';b.className='undo';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}$('#app').appendChild(t);setTimeout(()=>t.remove(),undo?5000:2600)};
-const ic={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>',
- mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>',
- send:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+const toast=(m,undo,lbl)=>{clearToast();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML='<span style="flex:1"></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent=lbl||'Deshacer';b.className='undo';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}$('#app').appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),240)},undo?5000:2600)};
+const sv=(p,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ic={x:sv('<path d="M18 6 6 18M6 6l12 12"/>',18,2.2),chev:sv('<path d="m9 6 6 6-6 6"/>',16,2.4),
+ calok:sv('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="3"/><path d="m9 16 2 2 4-4"/>',20,1.9),
+ tag:sv('<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',20,1.9),
+ shield:sv('<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',20,1.9),
+ spark:sv('<path fill="currentColor" stroke="none" d="M12 2l2 6.6a2 2 0 0 0 1.4 1.4L22 12l-6.6 2a2 2 0 0 0-1.4 1.4L12 22l-2-6.6A2 2 0 0 0 8.6 14L2 12l6.6-2A2 2 0 0 0 10 8.6z"/>',14),
+ lock:sv('<rect width="16" height="10" x="4" y="11" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',14),
+ kbd:sv('<rect width="20" height="14" x="2" y="5" rx="2.5"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M8 14.5h8"/>',22,1.900),
+ pause:sv('<rect fill="currentColor" stroke="none" x="6.5" y="5" width="4" height="14" rx="1.3"/><rect fill="currentColor" stroke="none" x="13.5" y="5" width="4" height="14" rx="1.3"/>',22),
+ play:sv('<path fill="currentColor" stroke-width="1.5" d="M8 5.5v13l10.5-6.5z"/>',22),
+ back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>',
+ mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>',
+ send:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
  pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
  check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>',
  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -334,65 +399,84 @@ const avatar=(d,s=44)=>d.img?`<div class="av" style="width:${s}px;height:${s}px;
 const backBtn=t=>`<div class="top"><button class="icon" data-a="back" aria-label="Volver">${ic.back}</button><b>${t}</b><span style="width:44px"></span></div>`;
 const TABS=[['inicio','Inicio',ic.home],['turnos','Turnos',ic.cal],['recetas','Recetas',ic.doc],['familia','Familia',ic.fam]];
 const tabs=()=>`<nav class="tabs hide" aria-label="Navegación principal"><i class="ind"></i>${TABS.map(([k,l,i])=>`<button data-tab="${k}" aria-label="${l}">${i}${l}</button>`).join('')}</nav>`;
-const docCard=(d,best)=>`<div class="${best?'best':''}">${best?'<p>✦ Mejor coincidencia para vos</p>':''}<button class="card" data-doc="${d.id}" style="width:100%;text-align:left;display:block">
+const docCard=(d,best)=>`<div class="${best?'best':''}" data-flip="${d.id}">${best?`<p>${ic.spark}<span>Mejor coincidencia para vos</span></p>`:''}<button class="card" data-doc="${d.id}" style="width:100%;text-align:left;display:block">
  <div class="doc">${avatar(d,52)}<div style="flex:1"><div class="row between"><h3>${d.n}</h3><span class="price">${money(d.p)}</span></div><div class="sub">${d.sub}</div>
  <div class="row" style="gap:8px;margin-top:4px;font-size:13px"><span class="muted">${d.km?d.km.toLocaleString('es-AR')+' km':'Online'}</span><span class="tag">${ic.check}${d.mp.startsWith('M.P')?'Matrícula verificada':d.mp}</span></div>
  ${d.friends?`<div class="tag" style="color:var(--mute);margin-top:4px">${recs(d)}</div>`:''}</div></div>
- <div class="row" style="margin-top:10px;font-size:13px"><b style="width:54px">${d.when}</b><div class="slots" style="margin:0">${d.slots.slice(0,3).map(s=>`<span class="pill" style="min-height:34px;padding:6px 12px">${s}</span>`).join('')}</div></div></button></div>`;
+ <div class="row" style="margin-top:10px;font-size:13px"><b style="width:${EN?64:54}px;flex:none">${d.when}</b><div class="slots" style="margin:0">${d.slots.slice(0,3).map(s=>`<span class="pill" data-pick="${s}" style="min-height:36px;padding:6px 12px">${s}</span>`).join('')}</div></div></button></div>`;
 function qr(){let s=4821;const r=()=>(s=(s*9301+49297)%233280)/233280;let o='';const n=21;const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(f(x,y)){const a=x%14,b=y%14,ax=a>6?a-14:a,by=b>6?b-14:b,u=Math.min(Math.abs(x<7?x:x-14),6),v=Math.min(Math.abs(y<7?y:y-14),6);const lx=x<7?x:x-14,ly=y<7?y:y-14;on=lx==0||lx==6||ly==0||ly==6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=r()<.47;if(on)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
  return `<svg viewBox="0 0 21 21" width="92" height="92" fill="#18211f">${o}</svg>`}
+const MED=['Clínica médica','Otorrinolaringología'];
+const ASK=()=>{const when=['¿Desde cuándo te pasa?',['Hoy','Hace unos días','Hace más de un mes']],sy='¿Tenés alguno de estos síntomas?',none='Ninguno de estos',fv=/fiebre|fever/i.test(S.complaint),FV=['Más de 38°','Menos de 38°','No me la tomé'];
+ if(S.spec==='Dermatología')return [when,['¿Cambió en los últimos días?',['Creció o cambió de color','Está igual','No sé']],[sy,['Se extiende rápido','Tengo fiebre','Sangra o supura',none]]];
+ if(S.spec==='Pediatría')return [['¿Desde cuándo le pasa?',when[1]],fv?['¿Cuánta fiebre tiene?',[...FV]]:['¿Tiene fiebre?',['Sí, más de 38°','Sí, pero baja','No']],['¿Tiene alguno de estos síntomas?',['Le cuesta respirar o tragar','Está muy decaído','Tiene manchas en la piel',none]]];
+ if(MED.includes(S.spec))return [when,fv?['¿Cuánta fiebre tenés?',[...FV]]:['¿Tenés fiebre?',['Sí, más de 38°','Sí, pero baja','No']],[sy,['Me cuesta respirar o tragar','Me siento muy confundido','Tengo manchas en la piel',none]]];
+ return [when,['¿Cómo empezó?',['Por un golpe o un esfuerzo','Sin motivo claro']],[sy,['No puedo apoyar o mover','Hinchazón fuerte o deformación','Fiebre o calor intenso en la zona',none]]]};
+const stepNow=()=>{for(let i=0;i<3;i++)if(!S.answers[i])return i;return 3};
+// lo que la persona ya contó no se vuelve a preguntar
+const infer=l=>{const k=[null,null,null];
+ if(/\b(hoy|recien|esta manana|anoche|today|this morning|just now|last night)\b/.test(l))k[0]='Hoy';
+ else if(/\b(meses|un mes|months?|years?|anos?)\b/.test(l))k[0]='Hace más de un mes';
+ else if(/\b(ayer|dias|semana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|yesterday|days?|week|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(l))k[0]='Hace unos días';
+ if(S.spec==='Traumatología'&&/(entrenando|entrenar|jugando|corriendo|golpe|me cai|caida|torci|esguince|esfuerzo|levantando|lesione|training|running|playing|\bfell\b|twist|\bhit\b|strain|injur)/.test(l))k[1]='Por un golpe o un esfuerzo';
+ return k};
+const heard=()=>{const [w,c]=S.known,left=3-S.known.filter(Boolean).length;
+ const W=w&&(EN?{'Hoy':'it started today','Hace unos días':'it started a few days ago','Hace más de un mes':'it has been going on for over a month'}:{'Hoy':'empezó hoy','Hace unos días':'empezó hace unos días','Hace más de un mes':'ya lleva más de un mes'})[w];
+ const C=c&&(EN?'it was from a hit or strain':'fue por un golpe o un esfuerzo');
+ return EN?`Got it: ${[W,C].filter(Boolean).join(' and ')}. ${left===1?'One last question.':'Two more questions.'}`:`Entendido: ${[W,C].filter(Boolean).join(' y ')}. ${left===1?'Me falta una sola pregunta.':'Me faltan dos preguntas.'}`};
 const V={
 bienvenida:()=>`<div class="aura" style="height:520px"></div>
  <div class="top"><span style="font-family:var(--serif);font-size:26px">Turnia</span><span class="row" style="gap:6px"><button class="langsw" onclick="setLang(LANG==='en'?'es':'en')" aria-label="${LANG==='en'?'Ver en español':'View in English'}">${LANG==='en'?'ES':'EN'}</button><button class="link" data-go="inicio">Ingresar</button></span></div>
  <div style="display:grid;place-items:center;margin:26px 0 30px"><div class="orb" style="width:150px;height:150px"></div></div>
  <h1>Médico particular, con turno y <em>precio claro.</em></h1>
  <p class="sub" style="font-size:16px;margin:14px 0 22px">Para cuando la prepaga ya no entra en el sueldo: pagás solo la consulta que usás y sabés cuánto sale antes de ir.</p>
- <div class="col">${[['⚡','Turnos hoy y esta semana, cerca tuyo'],['$','Precio final, sin cuota mensual'],['✓','Matrícula verificada y recomendados por tus contactos']].map(([i,t])=>`<div class="spec"><i>${i}</i><span>${t}</span></div>`).join('')}</div>
- <div style="margin-top:22px"><button class="btn" data-go="inicio">Empezar</button></div>
- <p class="fine">No reemplaza a una guardia: en una emergencia llamá al 107.<br>Prototipo educativo con datos de ejemplo.</p>`,
-inicio:()=>{const now=['paz','aguirre','alberdi','mendez'].map(i=>D.find(d=>d.id===i));const a=S.appts[0];const ad=D.find(d=>d.id===a.doc);
+ <div class="col">${[[ic.calok,'Turnos hoy y esta semana, cerca tuyo'],[ic.tag,'Precio final, sin cuota mensual'],[ic.shield,'Matrícula verificada y recomendados por tus contactos']].map(([i,t])=>`<div class="spec"><i>${i}</i><span>${t}</span></div>`).join('')}</div>
+ <div class="stick"><button class="btn" data-go="inicio">Empezar</button></div>
+ <p class="fine" style="margin-top:2px">No reemplaza a una guardia: en una emergencia llamá al 107.<br>Prototipo educativo con datos de ejemplo.</p>`,
+inicio:()=>{const now=['paz','aguirre','alberdi','mendez'].map(i=>D.find(d=>d.id===i));const a=sorted()[0];const ad=a&&D.find(d=>d.id===a.doc);const h=new Date().getHours();
  return `<div class="aura"></div>
- <div class="top"><span class="pill" style="background:#ffffffc4">${ic.pin} Nueva Córdoba</span><div class="row" style="gap:8px"><span class="pill" style="background:var(--coralSoft);color:var(--coral);border:0">${ic.phone} 107</span><div class="av" style="width:40px;height:40px">T</div></div></div>
- <h2 style="font-size:34px">Buenas noches, <em>Tomás.</em></h2>
- <button class="banner" style="margin:12px 0 16px" data-go="hoy"><span class="dot"></span><span style="flex:1">¿No es urgente? Hay teleconsultas ahora desde $18.000 y 18 turnos libres mañana.</span><b style="color:var(--teal)">›</b></button>
+ <div class="top"><button class="pill" style="background:#ffffffc4" data-a="zona" aria-label="Cambiar zona">${ic.pin} Nueva Córdoba</button><div class="row" style="gap:8px"><button class="pill" style="background:var(--coralSoft);color:var(--coral);border:0" data-a="sos" aria-label="Emergencias, 107">${ic.phone} 107</button><button class="av" style="width:40px;height:40px" data-a="yo" aria-label="Tu perfil">T</button></div></div>
+ <h2 style="font-size:34px">${h>4&&h<13?'Buenos días,':h>4&&h<20?'Buenas tardes,':'Buenas noches,'} <em>Tomás.</em></h2>
+ <button class="banner" style="margin:12px 0 16px" data-go="hoy"><span class="dot"></span><span style="flex:1">¿No es urgente? Hay teleconsultas ahora desde ${money(TELE)} y ${FREE} turnos libres mañana.</span><span style="color:var(--teal)">${ic.chev}</span></button>
  <div class="search"><button class="row" style="flex:1;text-align:left;gap:12px" data-go="buscar"><div class="orb" style="width:40px;height:40px"></div><div><b>Contame qué te pasa</b><div class="sub" style="font-size:12px">o buscá un médico, especialidad o estudio</div></div></button><button class="mic" data-a="voz" aria-label="Hablar con el asistente">${ic.mic}</button></div>
  <div class="chips" style="margin-top:12px">${['Me duele la rodilla','Renovar una receta','Turno para mamá','Control anual'].map(c=>`<button class="pill" data-chip="${c}">${c}</button>`).join('')}</div>
  ${S.renewed?'':`<div class="alert" style="margin-top:14px"><div class="av" style="background:#fff;color:var(--coral)">Rx</div><div style="flex:1"><b>La receta de mamá vence en 3 días</b><div class="sub" style="font-size:12px">Enalapril 10 mg · renovala por teleconsulta</div></div><button class="pill" style="background:var(--coral);color:#fff;border:0" data-go="recetas">Renovar</button></div>`}
- <div class="sec"><h3>Próximos turnos</h3><a data-tab="turnos">Ver todos</a></div>
- <button class="card" style="width:100%;text-align:left" data-tab="familia"><div class="row" style="gap:14px"><div class="date"><span>${a.day}</span><b>${a.num}</b><span>${a.mon}</span></div><div style="flex:1"><h3>${ad.s} · ${a.time}</h3><div class="sub" style="font-size:13px">${ad.n} · ${ad.sede}</div><div class="tag" style="font-size:14px;margin-top:4px">Para ${a.who}</div></div></div></button>
- <div class="sec"><h3>Ahora y mañana, cerca tuyo</h3><a data-go="hoy">Ver todos</a></div>
- <div class="chips">${now.map(d=>`<button class="slot" data-doc="${d.id}"><div class="ph" style="background:${d.img?`linear-gradient(180deg,#0000 55%,#0005),${d.tone} url(${d.img}) center 22%/cover`:d.tone}">${d.img?'':ini(d.n)}<span class="bd"><span class="dot" style="background:${d.when==='Ahora'?'var(--coral)':'var(--teal)'}"></span>${d.when} ${d.when==='Ahora'?'':d.slots[0]}</span></div><div class="in"><b>${d.s}</b><div class="sub" style="font-size:12px">${d.n}</div><div style="margin-top:4px"><span class="price">${money(d.p)}</span> <span class="sub" style="font-size:12px">· ${d.km?d.km.toLocaleString('es-AR')+' km':'en 15 min'}</span></div></div></button>`).join('')}</div>
+ <div class="sec"><h3>Próximos turnos</h3><button class="link" data-tab="turnos">Ver todos</button></div>
+ ${a?`<button class="card" style="width:100%;text-align:left" data-tab="${a.who.startsWith('Graciela')?'familia':'turnos'}"><div class="row" style="gap:14px">${dateBox(a)}<div style="flex:1"><h3>${ad.s} · ${a.time}</h3><div class="sub" style="font-size:13px">${ad.n} · ${ad.sede}</div>${who(a)?`<div class="tag" style="font-size:14px;margin-top:4px">${who(a)}</div>`:''}</div><span style="color:var(--mute)">${ic.chev}</span></div></button>`:`<button class="card none" data-go="buscar"><i>${ic.cal}</i><span style="flex:1"><b>No tenés turnos pendientes</b><span class="sub" style="display:block;font-size:13px">Buscá un médico y elegí el horario.</span></span><span style="color:var(--teal)">${ic.chev}</span></button>`}
+ <div class="sec"><h3>Ahora y mañana, cerca tuyo</h3><button class="link" data-go="hoy">Ver todos</button></div>
+ <div class="chips">${now.map(d=>`<button class="slot" data-doc="${d.id}"><div class="ph" style="background:${d.img?`linear-gradient(180deg,#0000 55%,#0005),${d.tone} url(${d.img}) center 22%/cover`:d.tone}">${d.img?'':ini(d.n)}<span class="bd"><span class="dot" style="background:${d.in===0?'var(--coral)':'var(--teal)'}"></span><span>${d.in===0?'Ahora':'Mañana '+d.slots[0]}</span></span></div><div class="in"><b>${d.s}</b><div class="sub" style="font-size:12px">${d.n}</div><div style="margin-top:4px"><span class="price">${money(d.p)}</span> <span class="sub" style="font-size:12px">· ${d.km?d.km.toLocaleString('es-AR')+' km':'en 15 min'}</span></div></div></button>`).join('')}</div>
  <div class="sec"><h3>Especialidades</h3><span class="sub">Precio desde</span></div>
- <div class="grid2">${SPECS.map(([s,p])=>`<button class="spec" data-spec="${s}"><i>${spIc(s)}</i><div><b style="font-size:14px">${s}</b><div class="sub" style="font-size:12px">desde ${money(p)}</div></div></button>`).join('')}</div>
+ <div class="grid2">${SPECS.map(([s,p])=>`<button class="spec" data-spec="${s}"><i>${spIc(s)}</i><div><b>${s}</b><div class="sub" style="font-size:12px">desde ${money(p)}</div></div></button>`).join('')}</div>
  <p class="fine">Prototipo educativo · datos de ejemplo</p>`},
-buscar:()=>{const q=S.query.trim().toLowerCase();const qk=kwES(q).toLowerCase();const xw=qk.slice(q.length).trim().split(' ').filter(Boolean);const map={rodilla:'Traumatología',tobillo:'Traumatología',espalda:'Traumatología',garganta:'Clínica médica',fiebre:'Clínica médica',piel:'Dermatología',granos:'Dermatología',oido:'Otorrinolaringología','oído':'Otorrinolaringología',nene:'Pediatría',hijo:'Pediatría'};
- const hint=Object.keys(map).find(k=>qk.includes(k));const res=q?D.filter(d=>{const h=(d.n+' '+d.s+' '+d.sub).toLowerCase();return h.includes(q)||xw.some(w=>h.includes(w))||(hint&&d.s===map[hint])}):[];
- return `${backBtn('Buscar')}<div class="inputbar">${ic.search}<input id="q" type="text" placeholder="Médico, especialidad o qué te pasa" value="${S.query.replace(/"/g,'&quot;')}" autocomplete="off"><button class="mic" data-a="voz" aria-label="Dictar">${ic.mic}</button></div>
- ${hint?`<button class="banner" style="margin-top:12px" data-ask="${S.query.replace(/"/g,'&quot;')}"><div class="orb" style="width:28px;height:28px"></div><span style="flex:1">¿Te ayudo a elegir? Te hago 3 preguntas y te sugiero ${map[hint].toLowerCase()}.</span><b style="color:var(--teal)">›</b></button>`:''}
- ${q?`<div class="sec"><h3>${res.length} resultados</h3></div><div class="col">${res.map(d=>docCard(d)).join('')||'<p class="sub">No encontramos nada. Probá con una especialidad o contale al asistente qué te pasa.</p>'}</div>`
- :`<div class="sec"><h3>Especialidades</h3></div><div class="grid2">${SPECS.map(([s,p])=>`<button class="spec" data-spec="${s}"><i>${spIc(s)}</i><div><b style="font-size:14px">${s}</b><div class="sub" style="font-size:12px">desde ${money(p)}</div></div></button>`).join('')}</div>`}`},
-asistente:()=>{const Q=[['¿Desde cuándo te pasa?',['Hoy','Hace unos días','Hace más de un mes']],['¿Cómo empezó?',['Por un golpe o un esfuerzo','Sin motivo claro']],['¿Tenés alguno de estos síntomas?',['No puedo apoyar o mover','Hinchazón fuerte o deformación','Fiebre o calor intenso en la zona','Ninguno de estos']]];
- const step=S.answers.length;const urgent=S.answers[2]&&S.answers[2]!=='Ninguno de estos';
+buscar:()=>{const q=norm(S.query.trim());const qk=norm(kwES(q));const xw=qk.slice(q.length).trim().split(' ').filter(Boolean);const map={rodilla:'Traumatología',tobillo:'Traumatología',espalda:'Traumatología',garganta:'Clínica médica',fiebre:'Clínica médica',piel:'Dermatología',granos:'Dermatología',oido:'Otorrinolaringología',embarazo:'Ginecología',nene:'Pediatría',hijo:'Pediatría'};
+ const hint=Object.keys(map).find(k=>qk.includes(k));const res=q?D.filter(d=>{const h=norm(d.n+' '+d.s+' '+d.sub);return h.includes(q)||xw.some(w=>h.includes(w))||(hint&&d.s===map[hint])}):[];
+ return `${backBtn('Buscar')}<div class="inputbar">${ic.search}<input id="q" type="text" placeholder="Médico, especialidad o síntoma" value="${S.query.replace(/"/g,'&quot;')}" autocomplete="off"><button class="mic" data-a="voz" aria-label="Dictar">${ic.mic}</button></div>
+ ${hint?`<button class="banner" style="margin-top:12px" data-ask="${S.query.replace(/"/g,'&quot;')}"><div class="orb" style="width:28px;height:28px"></div><span style="flex:1">¿Te ayudo a elegir? Te hago 3 preguntas y te sugiero ${map[hint].toLowerCase()}.</span><span style="color:var(--teal)">${ic.chev}</span></button>`:''}
+ ${q&&res.length?`<div class="sec"><h3>${res.length} ${res.length===1?'resultado':'resultados'}</h3></div><div class="col">${res.map(d=>docCard(d)).join('')}</div>`
+ :`${q?`<div class="sec" style="margin-bottom:4px"><h3>Sin resultados para “${S.query.trim().replace(/</g,'&lt;')}”</h3></div><p class="sub" style="margin:0 0 14px">Probá con una especialidad o contale al asistente qué te pasa.</p><button class="btn" data-ask="${S.query.replace(/"/g,'&quot;')}">Contarle al asistente</button>`:''}<div class="sec"><h3>Especialidades</h3></div><div class="grid2">${SPECS.map(([s,p])=>`<button class="spec" data-spec="${s}"><i>${spIc(s)}</i><div><b>${s}</b><div class="sub" style="font-size:12px">desde ${money(p)}</div></div></button>`).join('')}</div>`}`},
+asistente:()=>{const Q=ASK();
+ const step=stepNow();const urgent=S.answers[2]&&S.answers[2]!=='Ninguno de estos';
  let h=`${backBtn('Asistente Turnia')}<div class="col" style="gap:10px">`;
  h+=`<div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Hola, Tomás. Contame qué te pasa y te digo a quién ver, cuándo y cuánto sale.</div></div>`;
  if(S.complaint&&S.red){h+=`<div class="bubble me">${S.complaint.replace(/</g,'&lt;')}</div><div class="urg"><b>Esto puede ser una urgencia.</b><div style="margin-top:4px">Por lo que contás, no esperes un turno: llamá al 107 o andá a la guardia más cercana ahora.</div></div><a class="btn coral" href="tel:107">${ic.phone} Llamar al 107</a><button class="btn ghost" data-a="restart">No es eso, volver a empezar</button><p class="fine" style="margin-top:4px">Turnia no reemplaza una consulta de emergencia.</p></div>`;return h}
  if(S.complaint){h+=`<div class="bubble me">${S.complaint.replace(/</g,'&lt;')}</div>`;
-  Q.forEach(([q,os],i)=>{if(i>step)return;h+=`<div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">${i==2?'Última pregunta: ':''}${q}<div class="sub" style="font-size:12px;margin-top:4px">Pregunta ${i+1} de 3</div></div></div>`;
-   if(S.answers[i])h+=`<div class="bubble me">${S.answers[i]}</div>`;else h+=`<div class="col" style="gap:8px">${os.map(o=>`<button class="opt" data-ans="${o}">${o}</button>`).join('')}</div>`});}
+  if(S.known.some(Boolean))h+=`<div class="row${S.answers.filter(Boolean).length===S.known.filter(Boolean).length?' nw':''}" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">${heard()}</div></div>`;
+  Q.forEach(([q,os],i)=>{if(i>step||S.known[i])return;const nw=i===step?' nw':'';h+=`<div class="row${nw}" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">${i==2&&S.known.filter(Boolean).length<2?'Última pregunta: ':''}${q}<div class="sub" style="font-size:12px;margin-top:4px">Pregunta ${i+1} de 3</div></div></div>`;
+   if(S.answers[i])h+=`<div class="bubble me">${S.answers[i]}</div>`;else h+=`<div class="col" style="gap:8px">${os.map((o,k)=>`<button class="opt nw" style="--k:${k+2}" data-ans="${o}">${o}</button>`).join('')}</div>`});}
  if(step===3){h+=urgent?`<div class="alert" style="background:var(--coralSoft)"><div style="flex:1"><b>Te recomiendo ir a una guardia ahora.</b><div class="sub" style="font-size:13px">Por lo que contás, conviene que te vean hoy en persona. Si es grave, llamá al 107.</div></div></div><a class="btn coral" href="tel:107">Llamar al 107</a><button class="btn ghost" data-a="restart">Volver a empezar</button>`
-  :`<div class="banner"><span style="color:var(--teal)">${ic.check}</span><b>Listo, ya tengo especialistas para vos.</b></div><div class="row" style="align-items:flex-start"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Por lo que contás, te conviene ver a ${PRO[S.spec]||'un especialista'}. No es un diagnóstico.</div></div><button class="btn" data-go="opciones">Ver especialistas</button>`;}
+  :`<div class="banner nw"><span style="color:var(--teal)">${ic.check}</span><b>Listo, ya tengo especialistas para vos.</b></div><div class="row nw" style="align-items:flex-start;--k:2"><div class="orb" style="width:32px;height:32px"></div><div class="bubble">Por lo que contás, te conviene ver a ${PRO[S.spec]||'un especialista'}. No es un diagnóstico.</div></div><button class="btn nw" style="--k:4" data-go="opciones">Ver especialistas</button>`;}
  h+=`</div>`;
  if(!S.complaint)h+=`<div style="position:sticky;bottom:0;padding-top:16px"><form class="inputbar" id="say"><button type="button" class="mic" data-a="voz" aria-label="Hablar" style="background:var(--tealSoft,#e3f3ef);color:var(--teal)">${ic.mic}</button><input id="cq" type="text" placeholder="Ej.: me duele la rodilla" autocomplete="off"><button class="mic" type="submit" aria-label="Enviar">${ic.send}</button></form><div class="chips" style="margin-top:10px">${['Me duele la rodilla','Tengo fiebre y dolor de garganta','Me salió algo en la piel'].map(c=>`<button class="pill" data-ask="${c}">${c}</button>`).join('')}</div></div>`;
  return h},
 opciones:()=>{let L=D.filter(d=>d.s===S.spec);L.sort((a,b)=>S.sort==='precio'?a.p-b.p:S.sort==='cerca'?a.km-b.km:a.soon-b.soon);const min=Math.min(...L.map(d=>d.p));
  return `<div class="aura" style="height:240px"></div>${backBtn('Opciones')}<div class="row" style="align-items:flex-start"><div class="orb" style="width:40px;height:40px"></div><div><h2 style="font-size:28px">Te sugiero ${(PRO[S.spec]||'un especialista').replace(/<\/?b>/g,'')}</h2><p class="sub" style="margin:6px 0 0">Ordenados ${S.sort==='precio'?'por precio':S.sort==='cerca'?'por distancia':'por el turno más próximo'}.</p></div></div>
  <div class="chips" style="margin:16px -20px 8px">${[['pronto','Más pronto'],['cerca','Más cerca'],['precio','Menor precio']].map(([k,l])=>`<button class="pill ${S.sort===k?'on':''}" data-sort="${k}">${l}</button>`).join('')}</div>
- <p style="margin:4px 0 12px"><b>${L.length} opciones</b> <span style="color:var(--teal);font-weight:600">· desde ${money(min)}</span></p>
+ ${L.length?`<p style="margin:4px 0 12px"><b>${L.length} ${L.length===1?'opción':'opciones'}</b> <span style="color:var(--teal);font-weight:600">· desde ${money(min)}</span></p>`:''}
  <div class="col">${L.map((d,i)=>docCard(d,i===0&&S.sort==='pronto')).join('')||'<p class="sub">Todavía no hay profesionales de esta especialidad en tu zona.</p>'}</div>`},
 hoy:()=>{const L=[...D].filter(d=>d.soon<=1).sort((a,b)=>a.soon-b.soon||a.p-b.p);
  return `<div class="aura" style="height:240px"></div>${backBtn('Ahora y mañana')}<h2>${L.length} profesionales te atienden <em>pronto</em></h2><p class="sub">Precio final, sin sorpresas.</p>
- <div class="banner" style="margin:14px 0"><span style="flex:1"><b>¿No es una emergencia?</b><br><span class="sub">No hace falta ir a la guardia.</span></span><span class="pill" style="background:var(--coralSoft);color:var(--coral);border:0">${ic.phone} 107</span></div>
+ <div class="banner" style="margin:14px 0"><span style="flex:1"><b>¿No es una emergencia?</b><br><span class="sub">No hace falta ir a la guardia.</span></span><button class="pill" style="background:var(--coralSoft);color:var(--coral);border:0" data-a="sos" aria-label="Emergencias, 107">${ic.phone} 107</button></div>
  <div class="col">${L.map(d=>docCard(d)).join('')}</div>`},
 perfil:()=>{const d=D.find(x=>x.id===S.doc);const pos=Math.max(0,Math.min(100,(d.p-35000)/200));
  return `<div class="aura" style="height:300px"></div>${backBtn('')}
@@ -401,114 +485,142 @@ perfil:()=>{const d=D.find(x=>x.id===S.doc);const pos=Math.max(0,Math.min(100,(d
  <div class="card" style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center"><div><b>${money(d.p)}</b><div class="sub" style="font-size:12px">la consulta</div></div><div><b>${d.yrs} años</b><div class="sub" style="font-size:12px">de experiencia</div></div><div><b>${d.wait} min</b><div class="sub" style="font-size:12px">espera promedio</div></div></div>
  ${d.s==='Traumatología'?`<div class="card" style="margin-top:12px"><b class="tag" style="font-size:14px">${ic.check} Precio dentro del rango habitual en Córdoba</b><div class="range"><i style="left:${pos}%"></i></div><div class="row between sub" style="font-size:12px"><span>$35.000</span><span style="color:var(--teal)">${money(d.p)} · esta consulta</span><span>$55.000</span></div></div>`:''}
  <div class="card" style="margin-top:12px;background:var(--soft);box-shadow:none"><small class="tag">POR QUÉ TE LO SUGIERO</small><p style="margin:4px 0 0">${d.why}</p></div>
- <div class="card" style="margin-top:12px"><div class="row"><b style="font-size:28px">${d.r.toLocaleString('es-AR')}</b><div><div class="stars">★★★★★</div><div class="sub" style="font-size:12px">${d.rv} opiniones de pacientes verificados</div></div></div>
- <p style="background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0">"Me explicó todo y no me hizo esperar. El precio fue el que decía la app."<br><span class="sub" style="font-size:12px">Carla · nov 2026</span></p><div class="tag" style="margin-top:8px">${ic.check} Solo opina quien se atendió con un turno de Turnia.</div></div>
- <div class="cta"><div class="row between" style="padding:2px 6px 0"><b style="font-size:14px">${d.when} · ${d.sede}</b><span class="sub" style="font-size:12px">${money(d.p)}</span></div><div class="slots" style="margin:8px 0 10px;padding:0 4px">${d.slots.map(s=>`<button class="${S.slot===s?'on':''}" data-slot="${s}">${s}</button>`).join('')}</div><button class="btn" data-a="reserve">${S.slot?`Reservar ${d.when.toLowerCase()} · ${S.slot}`:'Elegí un horario'}</button></div>`},
-confirmado:()=>{const a=S.appts[S.appts.length-1];const d=D.find(x=>x.id===a.doc);
- return `<div class="aura"></div><div style="display:grid;place-items:center;margin:calc(30px + env(safe-area-inset-top)) 0 16px"><div class="av" style="width:96px;height:96px;background:var(--teal);color:#fff;font-size:40px">✓</div></div>
- <h1 style="text-align:center">Listo, <em>${a.who==='Para mí'?'Tomás':a.who.split(' ')[0]}.</em></h1><p class="sub" style="text-align:center">Tu turno con ${d.n} está confirmado.</p>
+ <div class="card" style="margin-top:12px"><div class="row"><b style="font-size:28px">${d.r.toLocaleString('es-AR')}</b><div><i class="stars" style="--r:${d.r}" role="img" aria-label="${d.r.toLocaleString('es-AR')}/5"></i><div class="sub" style="font-size:12px">${d.rv} opiniones de pacientes verificados</div></div></div>
+ <p style="background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0">“Me explicó todo y no me hizo esperar. El precio fue el que decía la app.”<br><span class="sub" style="font-size:12px">Carla · ${(m=>EN?cap(MES[m.getMonth()])+' '+m.getFullYear():MES[m.getMonth()].toLowerCase()+' '+m.getFullYear())(plus(-32))}</span></p><div class="tag" style="margin-top:8px">${ic.check} Solo opina quien se atendió con un turno de Turnia.</div></div>
+ <div class="cta"><div class="row between"><b style="font-size:14px">${d.when} · ${d.sede}</b><b style="font-size:14px">${money(d.p)}</b></div><div class="slots" style="margin:10px 0 12px">${d.slots.map(s=>`<button class="${S.slot===s?'on':''}" data-slot="${s}">${s}</button>`).join('')}</div><button class="btn" data-a="reserve"${S.slot?'':' style="background:#0d6e6b1f;color:var(--deep)"'}>${S.slot?bookTxt(d,S.slot):'Elegí un horario'}</button></div>`},
+confirmado:()=>{const a=S.last;if(!a||!S.appts.includes(a))return V.turnos();const d=D.find(x=>x.id===a.doc);const g=a.who.startsWith('Graciela'),me=a.who==='Para mí';
+ return `<div class="aura"></div><div style="display:grid;place-items:center;margin:calc(30px + env(safe-area-inset-top)) 0 16px"><div class="okc"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 25 8.5 8.5L36 16"/></svg></div></div>
+ <h1 style="text-align:center">Listo, <em>Tomás.</em></h1><p class="sub" style="text-align:center">${EN?`${me?'Your':g?'Graciela’s':'The'} appointment with ${dr(d)} is confirmed.`:`${me?'Tu turno':g?'El turno de Graciela':'El turno'} con ${dr(d)} está confirmado.`}</p>
  <div class="card" style="margin-top:18px"><div class="row">${avatar(d)}<div><h3>${d.n}</h3><div class="sub">${d.sub}</div></div></div><hr style="border:0;border-top:1px dashed var(--line);margin:14px 0">
- <div class="grid2"><div><div class="sub" style="font-size:12px">Fecha</div><b>${a.day==='MAÑ'?'Mañana':a.day+' '+a.num}</b></div><div><div class="sub" style="font-size:12px">Hora</div><b>${a.time}</b></div><div><div class="sub" style="font-size:12px">Lugar</div><b>${d.sede}</b></div><div><div class="sub" style="font-size:12px">Pago</div><b>${a.pay==='app'?'Pagado en la app':'En el consultorio'}</b></div></div></div>
- <div class="card row" style="margin-top:12px"><div style="flex:1"><b>Check-in automático</b><div class="sub" style="font-size:12px">Avisamos que llegaste por vos.</div></div><button class="toggle ${S.checkin?'on':''}" data-a="checkin" aria-label="Check-in automático"></button></div>
+ <div class="grid2"><div><div class="sub" style="font-size:12px">Fecha</div><b>${daysTo(a.at)===0?'Hoy':daysTo(a.at)===1?'Mañana':dMid(new Date(a.at))}</b></div><div><div class="sub" style="font-size:12px">Hora</div><b>${a.time}</b></div><div><div class="sub" style="font-size:12px">Lugar</div><b>${d.sede}</b></div><div><div class="sub" style="font-size:12px">Pago</div><b>${a.pay==='app'?'Pagado en la app':d.tele?'Después de la consulta':'En el consultorio'}</b></div></div></div>
+ <div class="card row" style="margin-top:12px"><div style="flex:1"><b>${d.tele?'Aviso para conectarte':'Check-in automático'}</b><div class="sub" style="font-size:12px">${d.tele?'Te mandamos el link 5 min antes.':'Avisamos que llegaste por vos.'}</div></div><button class="toggle ${S.checkin?'on':''}" data-a="checkin" role="switch" aria-checked="${S.checkin}" aria-label="${d.tele?'Aviso para conectarte':'Check-in automático'}"></button></div>
  <div style="margin-top:18px"><button class="btn" data-tab="turnos">Ver mis turnos</button><button class="btn ghost" data-a="cal">Agregar al calendario</button></div>`},
-turnos:()=>`<div class="aura" style="height:220px"></div><div class="top"><h2>Turnos</h2></div><div class="col">${S.appts.slice().reverse().map(a=>{const d=D.find(x=>x.id===a.doc);return `<div class="card"><div class="row" style="gap:14px"><div class="date"><span>${a.day==='MAÑ'?'VIE':a.day}</span><b>${a.num}</b><span>${a.mon}</span></div><div style="flex:1"><h3>${d.s} · ${a.time}</h3><div class="sub" style="font-size:13px">${d.n} · ${d.sede}</div><div class="tag" style="margin-top:4px">${a.who==='Para mí'?'Para vos':'Para '+a.who}</div></div><span class="price">${money(d.p)}</span></div><button class="link" style="margin-top:10px;color:var(--coral)" data-cancel="${S.appts.indexOf(a)}">Cancelar turno</button></div>`}).join('')||'<p class="sub">No tenés turnos. <a data-go="buscar">Sacá uno</a></p>'}</div>
- <button class="btn" style="margin-top:16px" data-go="buscar">Sacar otro turno</button>`,
+turnos:()=>`<div class="aura" style="height:220px"></div><div class="top"><h2>Turnos</h2></div><div class="col">${sorted().map(a=>{const d=D.find(x=>x.id===a.doc);return `<div class="card" data-flip="${a.doc+a.at+a.time}"><div class="row" style="gap:14px">${dateBox(a)}<div style="flex:1"><h3>${d.s} · ${a.time}</h3><div class="sub" style="font-size:13px">${d.n} · ${d.sede}</div>${who(a)?`<div class="tag" style="margin-top:4px">${who(a)}</div>`:''}</div><span class="price">${money(d.p)}</span></div><button class="link" style="margin:4px 0 -8px;color:var(--coral)" data-cancel="${S.appts.indexOf(a)}">Cancelar turno</button></div>`}).join('')||`<div class="card none"><i>${ic.cal}</i><span><b>No tenés turnos pendientes</b><span class="sub" style="display:block;font-size:13px">Buscá un médico y elegí el horario.</span></span></div>`}</div>
+ <button class="btn" style="margin-top:16px" data-go="buscar">${S.appts.length?'Sacar otro turno':'Sacar un turno'}</button>`,
 recetas:()=>`<div class="aura" style="height:220px"></div><div class="top"><h2>Recetas</h2></div>
  ${S.renewed?`<div class="banner" style="margin-bottom:12px"><span style="color:var(--teal)">${ic.check}</span><span><b>Renovada en 14 minutos</b><br><span class="sub">Teleconsulta con la Dra. Sofía Paz · $18.000</span></span></div>`:`<div class="alert" style="margin-bottom:12px"><div style="flex:1"><b>La receta de Graciela vence en 3 días</b><div class="sub" style="font-size:12px">Teleconsulta con la Dra. Paz, ahora, $18.000</div></div><button class="pill" style="background:var(--coral);color:#fff;border:0" data-a="renew">Renovar</button></div>`}
  <div class="pass"><div class="row between"><small>RECETA ELECTRÓNICA</small><div class="row" style="gap:6px"><div class="orb" style="width:20px;height:20px"></div><b>Turnia</b></div></div>
  <h2 style="margin:12px 0 2px">Enalapril 10 mg</h2><small>1 caja × 30 comprimidos · tratamiento crónico</small>
- <div class="grid2" style="margin:16px 0"><div><small>Paciente</small><b>Graciela Romero</b></div><div><small>DNI</small><b>••• 482</b></div><div><small>Médica</small><b>Dra. Sofía Paz</b></div><div><small>Válida hasta</small><b>${S.renewed?'10 mar 2027':'13 dic 2026'}</b></div></div>
+ <div class="grid2" style="margin:16px 0"><div><small>Paciente</small><b>Graciela Romero</b></div><div><small>DNI</small><b>••• 482</b></div><div><small>Médica</small><b>Dra. Sofía Paz</b></div><div><small>Válida hasta</small><b>${dFull(plus(S.renewed?90:3))}</b></div></div>
  <div class="row" style="gap:14px;align-items:center"><div class="qr">${qr()}</div><div><small>Código de receta</small><b style="font-size:18px">4821 7730 0192</b><small style="margin-top:4px">No hace falta imprimirla: mostrá el QR o tu DNI en la farmacia.</small></div></div></div>
  <button class="btn" style="margin-top:16px" data-a="copy">Copiar código para la farmacia</button>`,
 familia:()=>`<div class="aura" style="height:240px"></div><div class="top"><h2>Familia</h2></div>
- <div class="row" style="gap:18px;margin-bottom:16px">${[['G','Graciela',1],['T','Vos',0],['+','Agregar',0]].map(([i,n,o])=>`<div style="text-align:center"><div class="av" style="width:56px;height:56px;${i==='G'?'background:url(img/graciela.webp) center/cover;color:transparent;':''}${o?'box-shadow:0 0 0 3px var(--teal);':''}${i==='+'?'background:none;border:1.5px dashed var(--line);color:var(--mute)':''}">${i}</div><div style="font-size:12px;margin-top:6px;font-weight:${o?700:400}">${n}</div></div>`).join('')}</div>
- <h2>Graciela</h2><p class="sub" style="margin:4px 0 14px">Mamá · sin prepaga desde marzo de 2025</p>
- <div class="card"><div class="row" style="gap:14px"><div class="date"><span>MAR</span><b>15</b><span>DIC</span></div><div style="flex:1"><div class="row between"><h3>Mastología</h3><span class="price">$50.000</span></div><div>9:00 · Dr. Ferreyra</div><div class="sub" style="font-size:12px">Consultorios Nueva Córdoba · a 12 km · paga en el consultorio</div></div></div>
- <hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="row"><div style="flex:1"><b>Recordatorio por WhatsApp</b><div class="sub" style="font-size:12px">Le llega un día antes, sin bajar la app</div></div><button class="toggle ${S.reminder?'on':''}" data-a="reminder" aria-label="Recordatorio por WhatsApp"></button></div><div class="sub" style="font-size:12px;margin-top:8px">Turno sacado por Tomás</div></div>
- <div class="card" style="margin-top:12px"><div class="row between"><div><b>Gasto en salud este año</b><div class="sub" style="font-size:12px">3 consultas y 1 teleconsulta · sin cuota mensual</div></div><b style="font-size:18px">$172.000</b></div>
- <div class="bars">${[['Jul',0],['Ago',50],['Sep',0],['Oct',36],['Nov',68],['Dic',18]].map(([m,v])=>`<div style="text-align:center"><div style="height:${Math.max(4,v*.7)}px;border-radius:6px;background:${v?'var(--teal)':'var(--line)'}"></div><div class="sub" style="font-size:12px;margin-top:4px">${m}</div></div>`).join('')}</div></div>
- <button class="btn" style="margin-top:16px" data-a="forMom">Sacar turno para Graciela</button>`
+ <div class="row" style="gap:18px;margin-bottom:16px">${[['G','Graciela'],['T','Vos'],['+','Agregar']].map(([i,n])=>`<button class="fm ${i===S.fam?'on':''}" data-fam="${i}" aria-pressed="${i===S.fam}"><div class="av" style="${i==='G'?'background:url(img/graciela.webp) center/cover;color:transparent;':''}${i==='+'?'background:none;border:1.5px dashed #b9c4bf;color:var(--mute);font-weight:500;font-size:22px':''}">${i}</div><span>${n}</span></button>`).join('')}</div>
+ <h2>${S.fam==='G'?'Graciela':'Tomás'}</h2><p class="sub" style="margin:4px 0 14px">${S.fam==='G'?'Mamá · sin prepaga desde marzo de 2025':'Vos'}</p>
+ <div class="col">${sorted().filter(a=>S.fam==='G'?a.who.startsWith('Graciela'):a.who==='Para mí').map((a,i)=>{const d=D.find(x=>x.id===a.doc);return `<div class="card"><div class="row" style="gap:14px">${dateBox(a)}<div style="flex:1"><div class="row between"><h3>${d.s}</h3><span class="price">${money(d.p)}</span></div><div>${a.time} · ${d.n}</div><div class="sub" style="font-size:12px">${d.sede}${d.km?' · a '+d.km.toLocaleString('es-AR')+' km':''}${d.tele||a.pay==='app'?'':' · paga en el consultorio'}</div></div></div>${S.fam==='G'&&i===0?`
+ <hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="row"><div style="flex:1"><b>Recordatorio por WhatsApp</b><div class="sub" style="font-size:12px">Le llega un día antes, sin bajar la app</div></div><button class="toggle ${S.reminder?'on':''}" data-a="reminder" role="switch" aria-checked="${S.reminder}" aria-label="Recordatorio por WhatsApp"></button></div><div class="sub" style="font-size:12px;margin-top:8px">Turno sacado por Tomás</div>`:''}</div>`}).join('')||`<div class="card none"><i>${ic.cal}</i><span><b>No tenés turnos pendientes</b><span class="sub" style="display:block;font-size:13px">Buscá un médico y elegí el horario.</span></span></div>`}</div>
+ ${S.fam==='G'?`<div class="card" style="margin-top:12px"><div class="row between"><div><b>Gasto en salud</b><div class="sub" style="font-size:12px">Últimos 6 meses · 3 consultas y 1 teleconsulta · sin cuota mensual</div></div><b style="font-size:18px;flex:none">$172.000</b></div>
+ <div class="bars">${[0,50,0,36,68,18].map((v,i)=>{const m=new Date(NOW.getFullYear(),NOW.getMonth()-5+i,1);return `<div style="text-align:center" title="${v?money(v*1000):money(0)}"><div class="bar" style="--h:${Math.max(4,v*.7)}px;--i:${i};background:${v?'var(--teal)':'var(--line)'}"></div><div class="sub" style="font-size:12px;margin-top:4px">${cap(MES[m.getMonth()])}</div></div>`}).join('')}</div></div>`:''}
+ <button class="btn" style="margin-top:16px" data-a="${S.fam==='G'?'forMom':'forMe'}">${S.fam==='G'?'Sacar turno para Graciela':'Sacar turno para mí'}</button>`
 };
 function sheet(){const d=D.find(x=>x.id===S.doc);const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div><div class="grab"></div>
- <div class="row">${avatar(d)}<div style="flex:1"><h3>${d.n}</h3><div class="sub" style="font-size:13px">${d.when}, ${S.slot}</div></div><button class="icon" data-x="close" aria-label="Cerrar">✕</button></div>
- <p class="sub" style="margin:12px 0">${ic.pin} ${d.sede}${d.km?' · a '+d.km.toLocaleString('es-AR')+' km':''}<br>${money(d.p)} · precio final, sin extras</p>
+ <div class="row">${avatar(d)}<div style="flex:1"><h3>${d.n}</h3><div class="sub" style="font-size:13px">${whenTxt(d,S.slot)}</div></div><button class="icon" data-x="close" aria-label="Cerrar">${ic.x}</button></div>
+ <div class="sub" style="margin:14px 0 18px;display:grid;gap:6px"><span class="row" style="gap:7px">${d.tele?sv(SPI['Teleconsulta'],16,1.9):ic.pin}<span>${d.sede}${d.km?' · a '+d.km.toLocaleString('es-AR')+' km':''}</span></span><span class="row" style="gap:7px">${sv('<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',16,1.9)}<span>${money(d.p)} · precio final, sin extras</span></span></div>
  <h3>¿Para quién es el turno?</h3><div class="chips" style="margin:8px -20px 14px">${['Para mí','Graciela (mamá)','Otra'].map(w=>`<button class="pill ${S.forWho===w?'on':''}" data-who="${w}">${w}</button>`).join('')}</div>
- <h3>¿Cómo querés pagar?</h3><div class="row" style="align-items:stretch;margin:8px 0 14px"><button class="pay ${S.pay==='consultorio'?'on':''}" data-pay="consultorio"><b>En el consultorio</b><div class="sub" style="font-size:12px">Pagás al terminar la consulta.</div></button><button class="pay ${S.pay==='app'?'on':''}" data-pay="app"><b>Ahora, garantizado</b><div class="sub" style="font-size:12px">Si te atienden 30 min tarde, te devolvemos el 20%.</div></button></div>
+ <h3>¿Cómo querés pagar?</h3><div class="row" style="align-items:stretch;margin:8px 0 14px"><button class="pay ${S.pay==='consultorio'?'on':''}" data-pay="consultorio"><b>${d.tele?'Después de la consulta':'En el consultorio'}</b><div class="sub" style="font-size:12px">${d.tele?'Te cobramos recién al terminar.':'Pagás al terminar la consulta.'}</div></button><button class="pay ${S.pay==='app'?'on':''}" data-pay="app"><b>Ahora, garantizado</b><div class="sub" style="font-size:12px">Si te atienden 30 min tarde, te devolvemos el 20%.</div></button></div>
  <p class="sub" style="font-size:12px">Cancelás o cambiás gratis hasta 24 h antes.</p>
  <button class="btn" data-x="confirm">Confirmar turno · ${money(d.p)}</button></div>`;
- s.addEventListener('click',e=>{const t=e.target.closest('button');if(e.target===s){s.remove();return}if(!t)return;
-  if(t.dataset.who){S.forWho=t.dataset.who;s.remove();sheet();return}
-  if(t.dataset.pay){S.pay=t.dataset.pay;s.remove();sheet();return}
-  if(t.dataset.x==='close')s.remove();
-  if(t.dataset.x==='confirm'){const isTom=d.when==='Mañana';S.appts.push({doc:d.id,who:S.forWho,day:isTom?'MAÑ':d.when.split(' ')[0].toUpperCase(),num:isTom?'11':d.when.split(' ')[1]||'',mon:'DIC',time:S.slot,pay:S.pay});s.remove();S.slot=null;go('confirmado');const n=S.appts.length-1;setTimeout(()=>toast('Turno reservado.',()=>{S.appts.splice(n,1);S.stack=['inicio'];S.tab='inicio';render();toast('Reserva deshecha.')}),400)}});
+ const shut=()=>{s.classList.add('out');setTimeout(()=>s.remove(),RM?0:230)};
+ s.addEventListener('click',e=>{const t=e.target.closest('button');if(e.target===s){shut();return}if(!t)return;
+  if(t.dataset.who){S.forWho=t.dataset.who;s.querySelectorAll('[data-who]').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.dataset.pay){S.pay=t.dataset.pay;s.querySelectorAll('[data-pay]').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.dataset.x==='close')shut();
+  if(t.dataset.x==='confirm'){const a={doc:d.id,who:S.forWho,at:+plus(d.in),time:slotTime(S.slot),pay:S.pay};S.appts.push(a);S.last=a;s.remove();S.slot=null;S.forWho='Para mí';buzz(12);go('confirmado');setTimeout(()=>toast('Turno reservado.',()=>{S.appts=S.appts.filter(x=>x!==a);S.dir='fade';S.stack=['inicio'];S.tab='inicio';render();toast('Reserva deshecha.')}),900)}});
  $('#app').appendChild(s)}
 
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let VZ=null;
-function voz(){if(VZ)return;const ov=document.createElement('div');ov.className='voz';
- ov.innerHTML=`<div class="vtop"><button class="vx" data-v="x" aria-label="Cerrar">✕</button><div style="text-align:center"><b>Modo voz</b><div style="font-size:12px;color:#cfe9e1">Hablá como en una llamada</div></div><span style="width:44px"></span></div>
+function voz(){if(VZ)return;buzz(8);const ov=document.createElement('div');ov.className='voz';
+ ov.innerHTML=`<div class="vtop"><button class="vx" data-v="x" aria-label="Cerrar">${ic.x}</button><div style="text-align:center"><b>Modo voz</b><div style="font-size:12px;color:#cfe9e1">Hablá como en una llamada</div></div><span style="width:44px"></span></div>
  <div class="vorbwrap"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="orb vorb"></div></div>
  <div class="vst"><i></i><span id="vs">Te escucho</span></div>
  <div class="vtxt" id="vt"><em>Contame qué te pasa…</em></div>
  <div class="bars">${'<b></b>'.repeat(26)}</div>
- <div class="vctl"><button data-v="p" aria-label="Pausar">❚❚</button><button class="ok" data-v="ok" aria-label="Listo">✓</button><button data-v="kb" aria-label="Escribir">⌨</button></div>
- <div class="vlab"><span>Pausar</span><span>Listo</span><span>Escribir</span></div>
- <div class="vfine">🔒 No guardamos el audio, solo el texto.</div>`;
+ <div class="vctl"><button data-v="p" aria-label="Pausar">${ic.pause}</button><button class="ok" data-v="ok" aria-label="Listo">${sv('<path d="M20 6 9 17l-5-5"/>',30,2.4)}</button><button data-v="kb" aria-label="Escribir">${ic.kbd}</button></div>
+ <div class="vlab"><span id="vpl">Pausar</span><span>Listo</span><span>Escribir</span></div>
+ <div class="vfine">${ic.lock}<span>No guardamos el audio, solo el texto.</span></div>`;
  $('#app').appendChild(ov);
  VZ={ov,text:'',on:true,rec:null,sim:null,raf:null,an:null,stream:null};
  const bars=[...ov.querySelectorAll('.bars b')],orb=ov.querySelector('.vorb');
- const setTxt=(fin,interim)=>{VZ.text=fin;const t=(fin+' '+(interim||'')).trim();$('#vt').innerHTML=t?t.replace(/</g,'&lt;')+(interim?' <em>…</em>':''):'<em>Contame qué te pasa…</em>'};
- // animación de barras: micrófono real si hay permiso, si no, simulada
- let level=()=>VZ.on?(.35+Math.random()*.65):0;
- try{navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{if(!VZ){st.getTracks().forEach(t=>t.stop());return}VZ.stream=st;const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.frequencyBinCount);VZ.an=ac;level=i=>{if(!VZ.on)return 0;an.getByteFrequencyData(d);return Math.min(1,d[(i%d.length)]/170)}}).catch(()=>{})}catch(_){}
- const tick=()=>{if(!VZ)return;let sum=0;bars.forEach((b,i)=>{const v=level(i);sum+=v;b.style.height=(6+v*36)+'px'});orb.style.transform=`scale(${1+sum/bars.length*.12})`;VZ.raf=requestAnimationFrame(tick)};tick();
+ // el texto entra palabra por palabra: solo se animan las nuevas
+ const box=$('#vt');let shown=[];
+ const setTxt=(fin,interim)=>{VZ.text=fin;const ws=(fin+' '+(interim||'')).trim().split(/\s+/).filter(Boolean);
+  if(!ws.length){shown=[];box.innerHTML='<em>Contame qué te pasa…</em>';return}
+  if(!shown.length)box.innerHTML='';
+  while(shown.length>ws.length)shown.pop().remove();
+  ws.forEach((w,i)=>{if(shown[i]){if(shown[i].firstChild.textContent!==w)shown[i].firstChild.textContent=w;return}const n=document.createElement('span');const k=document.createElement('span');k.className='w';k.textContent=w;n.append(k,' ');box.append(n);shown.push(n)})};
+ // la voz mueve la esfera y las barras: con el micrófono real en la compu, con el ritmo de las palabras en el celu
+ let pulse=0,lvl=0,an=null,bins=null;const kick=v=>{pulse=Math.max(pulse,v)};const t0=performance.now();const touch=matchMedia('(pointer:coarse)').matches;const SRX=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!(touch&&SRX))try{navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{if(!VZ){st.getTracks().forEach(t=>t.stop());return}VZ.stream=st;const ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.78;ac.createMediaStreamSource(st).connect(an);bins=new Uint8Array(an.frequencyBinCount);VZ.an=ac}).catch(()=>{})}catch(_){}
+ const cur=bars.map(()=>.12),mid=(bars.length-1)/2;
+ const tick=now=>{if(!VZ)return;const t=(now-t0)/1000;let mic=0;if(an&&bins){an.getByteFrequencyData(bins);for(let i=1;i<18;i++)mic+=bins[i];mic=Math.min(1,mic/17/120)}
+  pulse*=.955;const goal=VZ.on?Math.max(mic,pulse,.1):0;lvl+=(goal-lvl)*.16;
+  bars.forEach((b,i)=>{const d=Math.abs(i-mid)/mid,env=1-d*d*.75;const wave=.5+.5*Math.sin(t*7.2-d*6)*Math.cos(t*2.9+i*.63);const own=an&&bins?bins[1+Math.round(d*16)]/210:wave;const g=VZ.on?.1+env*(lvl*.95)*(.35+.65*own):.08;cur[i]+=(g-cur[i])*.3;b.style.transform=`scaleY(${Math.min(1,cur[i]).toFixed(3)})`});
+  orb.style.transform=`scale(${(1+lvl*.17+Math.sin(t*1.8)*.012).toFixed(4)})`;VZ.raf=requestAnimationFrame(tick)};VZ.raf=requestAnimationFrame(tick);
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const simulate=()=>{const phrase='Me lesioné la rodilla entrenando, desde el sábado me duele al bajar escaleras';const w=phrase.split(' ');let i=0;VZ.sim=setInterval(()=>{if(!VZ||!VZ.on)return;i++;setTxt(w.slice(0,i).join(' '),'');if(i>=w.length){clearInterval(VZ.sim);$('#vs').textContent='Listo para enviar'}},260)};
+ const PHR=EN?'I hurt my knee training and it has been sore since Saturday':'Me lesioné la rodilla entrenando y me duele desde el sábado';
+ const simulate=()=>{if(VZ.sim)return;const w=PHR.split(' ');let i=0;VZ.sim=setInterval(()=>{if(!VZ||!VZ.on)return;i++;kick(.55+Math.min(.45,w[i-1].length/18));setTxt(w.slice(0,i).join(' '),'');if(i>=w.length){clearInterval(VZ.sim);$('#vs').textContent='Listo para enviar';ov.classList.add('ready')}},270)};
+ const demo=()=>{if(!VZ||!VZ.on||VZ.text||VZ.sim||VZ.heard)return;try{VZ.rec&&VZ.rec.abort()}catch(_){}$('#vs').textContent='Modo demo';simulate()};
  if(SR){try{const r=new SR();r.lang=LANG==='en'?'en-US':'es-AR';r.interimResults=true;r.continuous=true;let fin='';
-   r.onresult=e=>{VZ.heard=true;let it='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t}setTxt(fin,it)};
-   r.onerror=e=>{if(!VZ)return;if(!VZ.text){$('#vs').textContent='Modo demo';simulate()}};
+   r.onsoundstart=()=>kick(.5);r.onspeechstart=()=>{kick(.8);clearTimeout(VZ.t);if(VZ)VZ.t=setTimeout(demo,8000)};
+   r.onstart=()=>{if(!VZ)return;clearTimeout(VZ.t);VZ.t=setTimeout(demo,6000)};
+   r.onresult=e=>{if(!VZ)return;VZ.heard=true;kick(1);let it='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t}setTxt(fin,it)};
+   r.onerror=e=>{if(VZ&&!VZ.heard&&e.error!=='aborted'&&e.error!=='no-speech')demo()};
    r.onend=()=>{if(VZ&&VZ.on&&!VZ.sim&&VZ.heard){try{r.start()}catch(_){}}};
-   r.start();VZ.rec=r;setTimeout(()=>{if(VZ&&VZ.on&&!VZ.text&&!VZ.sim&&!$('#vt em')?.textContent.includes('…')===false){}if(VZ&&VZ.on&&!VZ.text&&!VZ.sim&&!VZ.heard){try{r.abort()}catch(_){}$('#vs').textContent='Modo demo';simulate()}},5500)}catch(_){simulate()}}
- else{ $('#vs').textContent='Te escucho (demo)';simulate()}
- ov.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
-  if(v==='p'){VZ.on=!VZ.on;ov.classList.toggle('off',!VZ.on);$('#vs').textContent=VZ.on?'Te escucho':'En pausa';b.textContent=VZ.on?'❚❚':'▶';try{VZ.on?VZ.rec&&VZ.rec.start():VZ.rec&&VZ.rec.stop()}catch(_){}}
+   r.start();VZ.rec=r;VZ.t=setTimeout(demo,12000)}catch(_){demo()}}
+ else demo();
+ ov.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!VZ)return;const v=b.dataset.v;
+  if(v==='p'){VZ.on=!VZ.on;ov.classList.toggle('off',!VZ.on);$('#vs').textContent=VZ.on?'Te escucho':'En pausa';b.innerHTML=VZ.on?ic.pause:ic.play;b.setAttribute('aria-label',VZ.on?'Pausar':'Reanudar');$('#vpl').textContent=VZ.on?'Pausar':'Reanudar';try{VZ.on?VZ.rec&&VZ.rec.start():VZ.rec&&VZ.rec.stop()}catch(_){}}
   if(v==='x'){closeVoz()}
-  if(v==='kb'){closeVoz();if(S.stack[S.stack.length-1]!=='asistente'){S.complaint='';S.answers=[];go('asistente')}setTimeout(()=>{const c=$('#cq');if(c)c.focus()},100)}
-  if(v==='ok'){const t=(VZ.text||'').trim()||'Me lesioné la rodilla entrenando, desde el sábado';closeVoz();S.voice=true;ask(t)}})}
-function closeVoz(){if(!VZ)return;try{VZ.on=false;VZ.rec&&VZ.rec.abort()}catch(_){}clearInterval(VZ.sim);cancelAnimationFrame(VZ.raf);try{VZ.stream&&VZ.stream.getTracks().forEach(t=>t.stop());VZ.an&&VZ.an.close()}catch(_){}VZ.ov.remove();VZ=null}
+  if(v==='kb'){closeVoz();if(S.stack[S.stack.length-1]!=='asistente'){S.complaint='';S.answers=[];S.known=[];go('asistente')}setTimeout(()=>{const c=$('#cq');if(c)c.focus()},100)}
+  if(v==='ok'){const t=(VZ.text||'').trim()||PHR;buzz(12);closeVoz();S.voice=true;ask(t)}})}
+function closeVoz(){if(!VZ)return;try{VZ.on=false;VZ.rec&&VZ.rec.abort()}catch(_){}clearInterval(VZ.sim);clearTimeout(VZ.t);cancelAnimationFrame(VZ.raf);try{VZ.stream&&VZ.stream.getTracks().forEach(t=>t.stop());VZ.an&&VZ.an.close()}catch(_){}const o=VZ.ov;VZ=null;o.classList.add('out');setTimeout(()=>o.remove(),RM?0:250)}
 function say(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG==='en'?'en-US':'es-AR';u.rate=1.02;const vs=speechSynthesis.getVoices();const v=LANG==='en'?vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang)):vs.find(x=>/es[-_](AR|419|MX|US)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
 function render(){const v=S.stack[S.stack.length-1];const app=$('#app');const main=['inicio','turnos','recetas','familia'].includes(v);
  if(!$('#scr')){app.innerHTML=`<div class="screen" id="scr"></div>${tabs()}`;$('#scr').addEventListener('scroll',e=>{e.target.classList.toggle('scrolled',e.target.scrollTop>8)},{passive:true})}
  const sc=$('#scr');sc.dataset.v=v;const same=S.view===v;const keep=same?sc.scrollTop:0;S.view=v;
- sc.innerHTML=V[v]();sc.scrollTop=keep;sc.classList.toggle('scrolled',keep>8);
+ const was=same&&!RM?new Map([...sc.querySelectorAll('[data-flip]')].map(e=>[e.dataset.flip,e.getBoundingClientRect().top])):null;const rows=same?[...sc.querySelectorAll('.chips')].map(e=>e.scrollLeft):[];
+ sc.innerHTML=V[v]();sc.scrollTop=keep;rows.forEach((x,i)=>{const c=sc.querySelectorAll('.chips')[i];if(c&&x)c.scrollLeft=x});
+ if(was)sc.querySelectorAll('[data-flip]').forEach(e=>{const a=was.get(e.dataset.flip);if(a===undefined)return;const dy=a-e.getBoundingClientRect().top;if(Math.abs(dy)>1)e.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})});
+sc.classList.toggle('scrolled',keep>8);
  if(!same){sc.classList.remove('fwd','bwd','fade');void sc.offsetWidth;sc.classList.add(S.dir||'fade')}
- const nav=$('.tabs');const showNav=main||v==='confirmado';nav.classList.toggle('hide',!showNav);const ti=TABS.findIndex(x=>x[0]===S.tab);nav.style.setProperty('--i',Math.max(0,ti));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+ const nav=$('.tabs');const showNav=main||v==='confirmado';nav.classList.toggle('hide',!showNav);app.classList.toggle('nav',showNav);const ti=TABS.findIndex(x=>x[0]===S.tab);nav.style.setProperty('--i',Math.max(0,ti));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
  const q=$('#q');if(q){if(!same)setTimeout(()=>q.focus({preventScroll:true}),350);else q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length);q.addEventListener('input',e=>{S.query=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.setSelectionRange(p,p)})}
- if(v==='asistente'&&S.voice&&S.complaint){const bs=[...document.querySelectorAll('#scr .bubble:not(.me)')];const last=bs[bs.length-1];const key=S.answers.length+'|'+S.complaint;if(last&&S.spoke!==key){S.spoke=key;say(last.innerText.replace(/Pregunta \d de 3/,''))}}
+ if(v==='asistente'&&S.voice&&S.complaint){const bs=[...document.querySelectorAll('#scr .bubble:not(.me)')];const last=bs[bs.length-1];const key=S.answers.filter(Boolean).length+'|'+S.complaint;if(last&&S.spoke!==key){S.spoke=key;say(last.innerText.replace(/Pregunta \d de 3/,''))}}
  const f=$('#say');if(f)f.addEventListener('submit',e=>{e.preventDefault();const t=$('#cq').value.trim();if(t)ask(t)})}
 const RED=/pecho|falta de aire|no puedo respirar|me ahogo|desmay|convuls|sangr|paraliz|no puedo mover (la cara|el brazo)|cara torcida|no puedo hablar|me quiero morir|suicid|quemadura grave|accidente|golpe en la cabeza|vomito sangre|vómito sangre/;
-function ask(t){S.complaint=t;S.answers=[];const l=kwES(t).toLowerCase();S.red=RED.test(l);S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|bebé/.test(l)?'Pediatría':'Clínica médica';
+function ask(t){S.complaint=t;S.answers=[];S.known=[];const l=kwES(t).toLowerCase();S.red=RED.test(l);S.spec=/rodilla|tobillo|espalda|hombro|golpe/.test(l)?'Traumatología':/piel|grano|mancha/.test(l)?'Dermatología':/oído|oido|garganta y oído/.test(l)?'Otorrinolaringología':/nene|hijo|hija|bebé/.test(l)?'Pediatría':'Clínica médica';S.known=infer(norm(l));S.answers=[...S.known];
  if(S.stack[S.stack.length-1]!=='asistente')go('asistente');else{render();setTimeout(()=>{const s=$('#scr');s.scrollTo({top:s.scrollHeight,behavior:'smooth'})},60)}}
-$('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-a],[data-doc],[data-spec],[data-chip],[data-ask],[data-ans],[data-sort],[data-slot],[data-cancel]');if(!t)return;const d=t.dataset;
- if(d.go){if(d.go==='asistente'){S.complaint='';S.answers=[];S.voice=false}go(d.go)}
+$('#app').addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-a],[data-doc],[data-spec],[data-chip],[data-ask],[data-ans],[data-sort],[data-slot],[data-cancel],[data-fam]');if(!t)return;const d=t.dataset;
+ if(d.go){if(d.go==='asistente'){S.complaint='';S.answers=[];S.known=[];S.voice=false}go(d.go)}
  else if(d.tab)tab(d.tab);
- else if(d.doc){S.doc=d.doc;S.slot=null;go('perfil')}
+ else if(d.doc){const pk=e.target.closest('[data-pick]');S.doc=d.doc;S.slot=pk?pk.dataset.pick:null;go('perfil')}
+ else if(d.fam){if(d.fam==='+')toast('En este prototipo, tu familia ya está cargada.');else{S.fam=d.fam;render()}}
  else if(d.spec){S.spec=d.spec;S.sort='pronto';go('opciones')}
- else if(d.chip){const c=d.chip;if(c==='Renovar una receta')tab('recetas');else if(c==='Turno para mamá')tab('familia');else ask(c)}
+ else if(d.chip){const c=d.chip;if(c==='Renovar una receta')tab('recetas');else if(c==='Control anual'){S.spec='Clínica médica';S.sort='pronto';go('opciones')}else if(c==='Turno para mamá')tab('familia');else ask(c)}
  else if(d.ask)ask(d.ask);
- else if(d.ans){S.answers.push(d.ans);render();setTimeout(()=>{const s=$('#scr');s.scrollTo({top:s.scrollHeight,behavior:'smooth'})},50)}
+ else if(d.ans){S.answers[stepNow()]=d.ans;render();setTimeout(()=>{const s=$('#scr');s.scrollTo({top:s.scrollHeight,behavior:'smooth'})},50)}
  else if(d.sort){S.sort=d.sort;render()}
- else if(d.slot){S.slot=d.slot;render()}
+ else if(d.slot){S.slot=d.slot;buzz(6);const x=D.find(y=>y.id===S.doc);document.querySelectorAll('.cta [data-slot]').forEach(b=>b.classList.toggle('on',b===t));const bt=$('.cta .btn');bt.removeAttribute('style');bt.textContent=bookTxt(x,S.slot)}
  else if(d.cancel!==undefined){const i=+d.cancel;const a=S.appts.splice(i,1)[0];render();toast('Turno cancelado.',()=>{S.appts.splice(i,0,a);render()})}
  else if(d.a==='voz')voz();
  else if(d.a==='back')back();
  else if(d.a==='reserve'){if(S.slot)sheet();else toast('Elegí un horario primero.')}
- else if(d.a==='checkin'){S.checkin=!S.checkin;render();toast(S.checkin?'Check-in automático activado.':'Check-in automático desactivado.',()=>{S.checkin=!S.checkin;render()})}
+ else if(d.a==='checkin'){S.checkin=!S.checkin;render();const tl=S.last&&D.find(x=>x.id===S.last.doc).tele;toast(tl?(S.checkin?'Aviso activado.':'Aviso desactivado.'):(S.checkin?'Check-in automático activado.':'Check-in automático desactivado.'),()=>{S.checkin=!S.checkin;render()})}
  else if(d.a==='reminder'){S.reminder=!S.reminder;render()}
+ else if(d.a==='zona')toast('Mostramos médicos cerca de Nueva Córdoba.');
+ else if(d.a==='sos')toast('En una emergencia, llamá al 107.',()=>{location.href='tel:107'},'Llamar');
+ else if(d.a==='yo'){S.fam='T';tab('familia')}
  else if(d.a==='cal')toast('Turno agregado a tu calendario (simulado).');
- else if(d.a==='renew'){S.renewed=true;render();toast('Receta renovada hasta el 10 de marzo.',()=>{S.renewed=false;render()})}
+ else if(d.a==='renew'){S.renewed=true;render();buzz(12);toast((EN?'Prescription renewed until ':'Receta renovada hasta el ')+dLong(plus(90))+'.',()=>{S.renewed=false;render()})}
  else if(d.a==='copy'){try{navigator.clipboard.writeText('4821 7730 0192').then(()=>toast('Código copiado.'),()=>toast('Código: 4821 7730 0192'))}catch(_){toast('Código: 4821 7730 0192')}}
  else if(d.a==='forMom'){S.forWho='Graciela (mamá)';go('buscar')}
- else if(d.a==='restart'){S.complaint='';S.answers=[];S.voice=false;S.red=false;render();$('#scr').scrollTo({top:0,behavior:'smooth'})}});
+ else if(d.a==='forMe'){S.forWho='Para mí';go('buscar')}
+ else if(d.a==='restart'){S.complaint='';S.answers=[];S.known=[];S.voice=false;S.red=false;render();$('#scr').scrollTo({top:0,behavior:'smooth'})}});
+// en la compu, las filas se arrastran con el mouse como en el celu
+let dg=null;$('#app').addEventListener('pointerdown',e=>{const c=e.pointerType==='mouse'&&e.target.closest('.chips');if(c&&c.scrollWidth>c.clientWidth)dg={c,x:e.clientX,l:c.scrollLeft,m:0}});
+addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x;if(Math.abs(dx)>5){dg.m=1;dg.c.classList.add('grabbing')}if(dg.m)dg.c.scrollLeft=dg.l-dx});
+addEventListener('pointerup',()=>{if(!dg)return;const c=dg.c,m=dg.m;dg=null;if(m){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>{removeEventListener('click',stop,true);c.classList.remove('grabbing')},30)}});
 try{history.replaceState(snap(),'')}catch(_){}
 render();
 }
